@@ -1,4 +1,10 @@
-# 2026赛事分级：2026-11-16用户固定规则
+# 2026 赛事分级
+
+## 4.5 默认规则
+
+在下方 23 站历史清单基础上，增加新加坡 Major，并将 PGL Cluj-Napoca 2026 调入 Elite。共 24 站，五档数量依次为 2、1、5、11、5。[当前分级与系数](../output/forecast_4_5/provisional/ff1f11db27284ec5/events.md) · [计算方法](MODEL_4_5.md)
+
+## 2026-11-16 固定规则
 
 科隆Major为Major；克拉科夫为超级精英；EWC、EPL S24、BLAST波尔图、鹿特丹为精英；其余铜色MVP为中型、银色MVP为大型。
 

@@ -84,6 +84,10 @@ def additions(inputs, folder, audit, spec, config):
 
 
 def calculate(folder=None, today=None, model="4.2", *, scenario=None):
+    if model == "4.5":
+        from .forecast_4_5 import calculate as current
+        require(scenario is None, "Unknown model scenario")
+        return current(folder, today)
     spec, config, weights = settings()
     revision = model in BASELINE
     update = revision and model != "4.4"
@@ -235,10 +239,15 @@ def render(result):
     people = [p for p in result["players"] if p["eligible"]]
     cutoff = result["cutoff"]
     version=result["version"].replace("-"," ")
+    fusion = result["version"] == "HTPM-4.5"
+    compared = "较同日 4.4.3" if fusion else "较 11 月 17 日"
     lines = [f"# {version} · {STATES[result['state']]}","",
              f"数据截至 {cutoff}。纳入 {len(result['scope'])} 项赛事，{len(people)} 人达到排名门槛。两届 Major 共用 E、K 分档中的 30%。",
              "",f"年度汇总 H：{result['adjustments']['H']}。公开阶段表 R：{result['adjustments']['R']}。",
-             "","|排名|选手|分数|较 11 月 17 日|Major 实际地图（按站）|","|---:|---|---:|---:|---|"]
+             "",f"|排名|选手|分数|{compared}|Major 实际地图（按站）|","|---:|---|---:|---:|---|"]
+    if fusion:
+        state = "仅计入 molodoy 的 MVP，EVP 待公布" if result["state"] == "provisional" else "已导入 MVP 与 EVP"
+        lines[3:3] = [f"新加坡 Major {state}。同日对照采用 4.4.3 计分规则和同一份 24 站数据。", ""]
     for i,p in enumerate(people,1):
         events = {e["event"]:e for e in p["events"]}
         delta = p["snapshot_rank"]-i if p["snapshot_rank"] else None
@@ -253,7 +262,8 @@ def render(result):
             lines.append(f"- 第 {start}–{start+len(group)-1} 名：" + "、".join(p["name"] for p in group))
     if "confirmed_vps" in result:
         reference_version = BASELINE.get(result["version"].removeprefix("HTPM-"), "4.2")
-        lines += ["",f"逐站核实的官方 VP 共 {result['confirmed_vps']} 人次。未点名的表现保留数据估计。名次变化以 {reference_version} 的 11 月 17 日快照为基准。"]
+        comparison = "名次变化以同日 4.4.3 赛后重算为基准。" if fusion else f"名次变化以 {reference_version} 的 11 月 17 日快照为基准。"
+        lines += ["",f"逐站核实的官方 VP 共 {result['confirmed_vps']} 人次。未点名的表现保留数据估计。" + comparison]
     if "maps" in result:
         lines += ["",f"新加坡实收 {result['series']} 场系列赛、{result['maps']} 张地图、{result['participants']} 名选手。"]
     lines += [
@@ -271,7 +281,8 @@ def render(result):
                 rating = "缺少整站实测 Rating" if event["event_rating"] is None else f"整站 Rating {event['event_rating']:.2f}"
                 award = next((a for a in p["awards"] if a["event"]==name),None)
                 pending = result["state"]=="provisional" and name==result["majors"][-1]
-                honor = ("荣誉待公布" if pending else "未获 MVP/EVP") if not award else award["kind"]
+                waiting = "EVP 待公布" if fusion else "荣誉待公布"
+                honor = (waiting if pending else "未获 MVP/EVP") if not award else award["kind"]
                 if award and award["position"]:
                     honor += f" 第 {award['position']} 顺位"
                 lines.append(f"- {name}：{event['maps']} 图，淘汰赛 {event['playoff_maps']} 图，{rating}；"
@@ -280,7 +291,7 @@ def render(result):
                 lines.append(f"- {name}：无主赛出场记录。")
         lines += ["- 高于下一位：" + compare(p,people[i+1] if i+1<len(people) else None,1),
                   "- 低于上一位：" + compare(p,people[i-1] if i else None,-1),""]
-    if result["version"].removeprefix("HTPM-") in BASELINE and lines[-1] == "":
+    if (fusion or result["version"].removeprefix("HTPM-") in BASELINE) and lines[-1] == "":
         lines.pop()
     return "\n".join(lines)+"\n"
 
@@ -303,6 +314,11 @@ def atomic_text(path, content):
 
 def publish(result, verify=False, dest=None):
     # Reports are immutable by content. Switch the reader entry point only after both files exist.
+    fusion = result["version"] == "HTPM-4.5"
+    if fusion and dest is None:
+        dest = ROOT/"output/forecast_4_5"
+        if result["custom_input"]:
+            dest = dest/"imports"
     if result["version"].removeprefix("HTPM-") in BASELINE and dest is None:
         dest = ROOT/"output"/("forecast_" + result["version"][5:].replace(".", "_"))
     dest=dest or (ROOT/"output/forecast_4_3" if result["version"]=="HTPM-4.3" else DEST)
@@ -312,6 +328,11 @@ def publish(result, verify=False, dest=None):
         from .forecast_4_3 import weight_table
         pending=settings()[0]["event"] if result["state"]=="snapshot" else None
         event_report=weight_table(result["event_weights"],pending)
+        if fusion:
+            from .report_4_5 import comparison_csv, fusion_notes
+            event_report += fusion_notes(result)
+            comparison = comparison_csv(result)
+            artifacts.append(comparison)
         artifacts.append(event_report)
     digest = fingerprint(artifacts)
     folder = dest/result["state"]/digest[:16]
@@ -321,6 +342,9 @@ def publish(result, verify=False, dest=None):
     if "event_weights" in result:
         files.insert(2,(folder/"events.md",event_report))
         files[-1]=(dest/"latest.md",latest+f"\n[逐站赛事权重]({folder.relative_to(dest).as_posix()}/events.md)\n")
+    if fusion:
+        files.insert(-1, (folder/"comparison.csv", comparison))
+        files[-1] = (files[-1][0], files[-1][1] + f"\n[同日 4.4.3 对照表]({folder.relative_to(dest).as_posix()}/comparison.csv)\n")
     for path,value in files:
         if verify:
             require(path.is_file() and path.read_text(encoding="utf-8")==value, f"与复算结果不符 {path}")

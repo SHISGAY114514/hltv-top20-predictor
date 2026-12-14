@@ -1,0 +1,28 @@
+{
+  "event_id": 8302,
+  "event": "PGL Major Singapore 2026",
+  "as_of": "2026-12-13",
+  "map_source": "https://www.hltv.org/results?event=8302",
+  "awards_status": "pending",
+  "awards": {
+    "mvp": "molodoy",
+    "evps": [],
+    "unranked_evps": [],
+    "source": "https://www.hltv.org/news/46244/molodoy-claims-pgl-major-singapore-mvp-medal",
+    "published_on": "2026-12-13",
+    "peak_context": {}
+  },
+  "aliases": {},
+  "mvp_article": {
+    "published": "2026-12-13T16:44:00+01:00",
+    "event_rating": {
+      "molodoy": 1.44,
+      "kscerato": 1.34
+    },
+    "final_rating": {
+      "molodoy": 1.52
+    }
+  },
+  "mvp_index": "https://www.hltv.org/players/mvp",
+  "note": "赛程按新加坡当地日期。逐图统计与系列赛 Rating 3.0 取自各场 stats_source。瑞士轮已与项目留存的 33 场 HLTV 记录逐一比对。新闻中整站 Rating 只供叙述。"
+}

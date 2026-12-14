@@ -1,0 +1,449 @@
+{
+  "year": 2025,
+  "retrospective": true,
+  "within_tier_retro_order": false,
+  "events": 24,
+  "vp_evidence_cutoff": "2025-12-23",
+  "confirmed_vps": 0,
+  "use_2026_event_overrides": false,
+  "use_2026_reference_percents": false,
+  "scenarios": {
+    "original": {
+      "core": {
+        "top20_hits": 18,
+        "top10_hits": 8,
+        "mae_top20": 3.3,
+        "ordered_pairs_top30": 380,
+        "pairs": 435,
+        "missed": [
+          "yekindar",
+          "im"
+        ],
+        "false_positives": [
+          "kyousuke",
+          "910"
+        ],
+        "predicted_top20": [
+          "donk",
+          "zywoo",
+          "ropz",
+          "sh1ro",
+          "m0nesy",
+          "molodoy",
+          "spinx",
+          "senzu",
+          "frozen",
+          "torzsi",
+          "xantares",
+          "b1t",
+          "mezii",
+          "kscerato",
+          "niko",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "kyousuke",
+          "910"
+        ]
+      },
+      "fixed_H": {
+        "top20_hits": 19,
+        "top10_hits": 8,
+        "mae_top20": 2.9,
+        "ordered_pairs_top30": 386,
+        "pairs": 435,
+        "missed": [
+          "yekindar"
+        ],
+        "false_positives": [
+          "kyousuke"
+        ],
+        "predicted_top20": [
+          "donk",
+          "zywoo",
+          "ropz",
+          "sh1ro",
+          "m0nesy",
+          "molodoy",
+          "spinx",
+          "frozen",
+          "senzu",
+          "torzsi",
+          "xantares",
+          "kscerato",
+          "mezii",
+          "b1t",
+          "niko",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "kyousuke",
+          "im"
+        ]
+      }
+    },
+    "new_shares_shrink_0": {
+      "core": {
+        "top20_hits": 18,
+        "top10_hits": 8,
+        "mae_top20": 3.2,
+        "ordered_pairs_top30": 381,
+        "pairs": 435,
+        "missed": [
+          "yekindar",
+          "im"
+        ],
+        "false_positives": [
+          "kyousuke",
+          "910"
+        ],
+        "predicted_top20": [
+          "donk",
+          "zywoo",
+          "ropz",
+          "sh1ro",
+          "m0nesy",
+          "molodoy",
+          "spinx",
+          "senzu",
+          "frozen",
+          "torzsi",
+          "xantares",
+          "mezii",
+          "b1t",
+          "kscerato",
+          "niko",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "kyousuke",
+          "910"
+        ]
+      },
+      "fixed_H": {
+        "top20_hits": 19,
+        "top10_hits": 8,
+        "mae_top20": 2.9,
+        "ordered_pairs_top30": 388,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "kyousuke"
+        ],
+        "predicted_top20": [
+          "zywoo",
+          "donk",
+          "ropz",
+          "sh1ro",
+          "m0nesy",
+          "molodoy",
+          "spinx",
+          "senzu",
+          "frozen",
+          "torzsi",
+          "xantares",
+          "kscerato",
+          "mezii",
+          "b1t",
+          "niko",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "yekindar",
+          "kyousuke"
+        ]
+      }
+    },
+    "new_shares_shrink_25": {
+      "core": {
+        "top20_hits": 19,
+        "top10_hits": 8,
+        "mae_top20": 3.2,
+        "ordered_pairs_top30": 382,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "kyousuke"
+        ],
+        "predicted_top20": [
+          "donk",
+          "zywoo",
+          "ropz",
+          "sh1ro",
+          "m0nesy",
+          "molodoy",
+          "spinx",
+          "senzu",
+          "torzsi",
+          "frozen",
+          "xantares",
+          "kscerato",
+          "mezii",
+          "b1t",
+          "niko",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "kyousuke",
+          "yekindar"
+        ]
+      },
+      "fixed_H": {
+        "top20_hits": 19,
+        "top10_hits": 8,
+        "mae_top20": 2.75,
+        "ordered_pairs_top30": 393,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "heavygod"
+        ],
+        "predicted_top20": [
+          "zywoo",
+          "donk",
+          "ropz",
+          "m0nesy",
+          "sh1ro",
+          "molodoy",
+          "spinx",
+          "senzu",
+          "frozen",
+          "xantares",
+          "kscerato",
+          "torzsi",
+          "mezii",
+          "niko",
+          "b1t",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "yekindar",
+          "heavygod"
+        ]
+      }
+    },
+    "new_shares_shrink_50": {
+      "core": {
+        "top20_hits": 19,
+        "top10_hits": 7,
+        "mae_top20": 3.5,
+        "ordered_pairs_top30": 382,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "kyousuke"
+        ],
+        "predicted_top20": [
+          "donk",
+          "zywoo",
+          "ropz",
+          "sh1ro",
+          "m0nesy",
+          "molodoy",
+          "spinx",
+          "senzu",
+          "xantares",
+          "torzsi",
+          "frozen",
+          "kscerato",
+          "niko",
+          "b1t",
+          "mezii",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "kyousuke",
+          "yekindar"
+        ]
+      },
+      "fixed_H": {
+        "top20_hits": 19,
+        "top10_hits": 8,
+        "mae_top20": 2.9,
+        "ordered_pairs_top30": 390,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "heavygod"
+        ],
+        "predicted_top20": [
+          "zywoo",
+          "donk",
+          "ropz",
+          "m0nesy",
+          "sh1ro",
+          "molodoy",
+          "spinx",
+          "senzu",
+          "xantares",
+          "frozen",
+          "kscerato",
+          "torzsi",
+          "niko",
+          "mezii",
+          "b1t",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "yekindar",
+          "heavygod"
+        ]
+      }
+    },
+    "new_shares_shrink_75": {
+      "core": {
+        "top20_hits": 19,
+        "top10_hits": 7,
+        "mae_top20": 3.5,
+        "ordered_pairs_top30": 381,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "kyousuke"
+        ],
+        "predicted_top20": [
+          "donk",
+          "zywoo",
+          "ropz",
+          "sh1ro",
+          "m0nesy",
+          "molodoy",
+          "spinx",
+          "xantares",
+          "senzu",
+          "torzsi",
+          "kscerato",
+          "frozen",
+          "niko",
+          "b1t",
+          "mezii",
+          "twistzz",
+          "flamez",
+          "xertion",
+          "yekindar",
+          "kyousuke"
+        ]
+      },
+      "fixed_H": {
+        "top20_hits": 19,
+        "top10_hits": 8,
+        "mae_top20": 2.65,
+        "ordered_pairs_top30": 392,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "heavygod"
+        ],
+        "predicted_top20": [
+          "zywoo",
+          "donk",
+          "ropz",
+          "m0nesy",
+          "sh1ro",
+          "molodoy",
+          "spinx",
+          "xantares",
+          "kscerato",
+          "senzu",
+          "frozen",
+          "torzsi",
+          "niko",
+          "twistzz",
+          "flamez",
+          "mezii",
+          "b1t",
+          "xertion",
+          "yekindar",
+          "heavygod"
+        ]
+      }
+    },
+    "new_shares_shrink_100": {
+      "core": {
+        "top20_hits": 19,
+        "top10_hits": 8,
+        "mae_top20": 3.3,
+        "ordered_pairs_top30": 384,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "kyousuke"
+        ],
+        "predicted_top20": [
+          "donk",
+          "zywoo",
+          "ropz",
+          "m0nesy",
+          "sh1ro",
+          "molodoy",
+          "spinx",
+          "xantares",
+          "senzu",
+          "kscerato",
+          "torzsi",
+          "frozen",
+          "niko",
+          "b1t",
+          "twistzz",
+          "mezii",
+          "flamez",
+          "xertion",
+          "yekindar",
+          "kyousuke"
+        ]
+      },
+      "fixed_H": {
+        "top20_hits": 19,
+        "top10_hits": 9,
+        "mae_top20": 2.55,
+        "ordered_pairs_top30": 393,
+        "pairs": 435,
+        "missed": [
+          "im"
+        ],
+        "false_positives": [
+          "heavygod"
+        ],
+        "predicted_top20": [
+          "zywoo",
+          "donk",
+          "ropz",
+          "m0nesy",
+          "sh1ro",
+          "molodoy",
+          "spinx",
+          "xantares",
+          "kscerato",
+          "frozen",
+          "senzu",
+          "torzsi",
+          "niko",
+          "twistzz",
+          "flamez",
+          "mezii",
+          "b1t",
+          "xertion",
+          "yekindar",
+          "heavygod"
+        ]
+      }
+    }
+  },
+  "selected_shrink": 0.25
+}

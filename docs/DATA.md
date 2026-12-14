@@ -1,5 +1,9 @@
 # 数据维护与候选池
 
+## 4.5 赛后输入
+
+4.5 读取 4.4.3 的冻结输入和[新加坡赛后数据包](../data/2026/singapore_20261213)，并从[版本配置](../config/season_4_5.json)读取 24 项赛事的参考百分比。2026-12-13 的默认预测覆盖 303 名参赛者、185 名合格选手。MVP 已计入，EVP 保留为空。后续奖项可用副本单独导入，详见[版本说明](MODEL_4_5.md)。
+
 ## 4.4.3 冻结数据
 
 截至 2026-11-17，23 项主赛事的逐图档案覆盖 301 名选手，其中 177 人取得排名资格。正式 MVP/EVP 或至少两站合计 20 图可入榜。逐图记录决定阶段、场馆和对手样本数。对只有部分地图且收录范围相符的站次，模型可补用整站 Rating 评价整站表现。只有来源明确的 VP 进入履历，社区阶段表用于敏感性检查。快照 `36985ce4e8239e62` 保存本站权重、逐人分项及来源。[逐人数据](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/output/forecast_4_4_3/snapshot/36985ce4e8239e62/scores.json) · [逐站系数](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/output/forecast_4_4_3/snapshot/36985ce4e8239e62/events.md) · [3.5 与 4.4.3 对照](COMPARE_3_5_4_4_3.md)

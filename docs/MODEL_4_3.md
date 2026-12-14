@@ -1,6 +1,6 @@
 # HTPM 4.3 · 个人荣誉与逐站赛事权重
 
-公开仓库 CLI 省略 `--model` 时选择 4.3。当前发布的 4.4.3 有独立的冻结输入和复算入口，见[仓库首页](../README.md)。
+运行历史版请显式选择 `--model 4.3`。当前默认入口见[仓库首页](../README.md)。
 
 4.3 榜单覆盖截至 2026-11-17 的 23 项主赛事。榜单含全部达到门槛的选手、前 30 逐人相邻比较及 Major 分站履历。年度预测使用本年度阵容和赛制，参数依据 2025 年的选拔材料校准。[4.3 结果及逐站权重](../output/forecast_4_3/latest.md) · [2025 逐站权重](../output/forecast_4_3/events_2025.md)
 
@@ -51,12 +51,12 @@ HLTV 的年度说明给出了 24 站的档位及档内权重次序。2026 年 1 
 ## 复算和新加坡出榜
 
 ```powershell
-python -B -m htpm build
-python -B -m htpm validate
-python -B -m htpm replay
+python -B -m htpm build --model 4.3
+python -B -m htpm validate --model 4.3
+python -B -m htpm replay --model 4.3
 ```
 
-新加坡 Major 赛后沿用 4.2 的逐图导入和赛程核对，`refresh` 默认使用 4.3。资料齐全时导入全部实战阵容并重算第 24 站权重。MVP/EVP 待齐时出暂行榜，完整官宣后转正式榜。VP 可后补，在数据包中放可选的 `vps.json` 数组。每条记录示例如下，尖括号表示需要替换的内容。[赛后数据包说明](MODEL_4_2.md)
+新加坡 Major 赛后沿用 4.2 的逐图导入和赛程核对，使用 `refresh --model 4.3`。资料齐全时导入全部实战阵容并重算第 24 站权重。MVP/EVP 待齐时出暂行榜，完整官宣后转正式榜。VP 可后补，在数据包中放可选的 `vps.json` 数组。每条记录示例如下，尖括号表示需要替换的内容。[赛后数据包说明](MODEL_4_2.md)
 
 ```json
 [{

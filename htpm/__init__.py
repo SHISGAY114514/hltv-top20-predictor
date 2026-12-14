@@ -1,3 +1,3 @@
 """HTPM: reproducible, auditable HLTV Top 20 prediction model."""
 
-__version__ = "4.3"
+from .forecast_4_5 import VERSION as __version__, calculate

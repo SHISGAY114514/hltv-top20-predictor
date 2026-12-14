@@ -1,37 +1,50 @@
 # HTPM · Counter-Strike 2 年度选手排名预测
 
-**当前发布版本为 HTPM 4.4.3。** 模型估计截至 **2026 年 11 月 17 日**，哪些选手的赛季表现最接近 HLTV 年度 Top 20 的评选口径。覆盖 23 项已赛主赛事，301 名出场选手中有 177 人达到排名资格。科隆 Major 已计入，新加坡 Major 尚未开赛。HTPM 是独立预测项目，HLTV 负责发布官方年榜。
+**默认版本为 HTPM 4.5，发布于 2026 年 12 月 15 日。** 这份预测保留 12 月 13 日新加坡 Major 结束、MVP 已公布、EVP 待公布的时间点。24 站共 303 名出场选手，185 人达到排名门槛。HTPM 是独立预测项目，官方年榜由 HLTV 发布。
 
-**[177 人全榜与前 30 名理由](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/output/forecast_4_4_3/snapshot/36985ce4e8239e62/ranking.md)** · [高清排名长图](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/output/model_cards/HTPM-4.4.3-ranking.png) · [逐人分数与分项](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/output/forecast_4_4_3/snapshot/36985ce4e8239e62/scores.json) · [23 站权重](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/output/forecast_4_4_3/snapshot/36985ce4e8239e62/events.md)
+**[185 人完整榜单与前 30 名理由](output/forecast_4_5/provisional/ff1f11db27284ec5/ranking.md)** · [24 站权重](output/forecast_4_5/provisional/ff1f11db27284ec5/events.md) · [同日新旧版对照 CSV](output/forecast_4_5/provisional/ff1f11db27284ec5/comparison.csv) · [逐人分项 JSON](output/forecast_4_5/provisional/ff1f11db27284ec5/scores.json)
 
-## 4.4.3 怎么排
+| 排名 | 选手 | 得分 | 排名 | 选手 | 得分 |
+|---:|---|---:|---:|---|---:|
+| 1 | ZywOo | 84.410 | 6 | ropz | 65.563 |
+| 2 | donk | 79.001 | 7 | flameZ | 64.568 |
+| 3 | m0NESY | 74.512 | 8 | sh1ro | 61.686 |
+| 4 | molodoy | 72.382 | 9 | w0nderful | 57.711 |
+| 5 | KSCERATO | 67.016 | 10 | kyousuke | 54.674 |
 
-- **荣誉与赛场表现**占核心分中的 31 分和 23 分。正式 MVP、EVP 顺位、争奖评语及有明确出处的 VP 进入赛事履历。这些权重是 HTPM 的设定。整站表现按 Major、超级精英、精英、大型、中型五档汇总，档内参考赛前阵容、赛制、场地及个人样本。
-- **对强队表现、关键阶段、峰值**分别占 13、14、11 分。对手按每张图赛前的月度全球 VRS 匹配。季后赛、决赛、场馆数据按实收地图统计，同一张图可以回答不同问题。4.4.3 将沃斯堡八队赛的六进四单列，保留整站和场馆记录。
-- **稳定性和样本覆盖**各占 4 分，团队名次直接权重为零。模型在核心分上叠加同日年度汇总校正 H，幅度最多 ±2.5 分。社区阶段表 R 用于敏感性比较。当前快照的前六名依次为 ZywOo、donk、m0NESY、KSCERATO、ropz、flameZ。[评分代码](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/htpm/season.py) · [4.4.3 修正记录](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/model/htpm-4.4-verified/docs/MODEL_4_4_3.md)
+## 4.5 的变化
 
-## 与 HTPM 3.5 的区别
+- **五档份额**按 Major 30%、超级精英 15%、精英 27%、大型 23%、中型 5% 分配，用于整站表现和关键阶段的分档部分。克卢日升入精英，香港保留大型档。
+- **同档内的赛事强度**由实际参赛阵容、赛制、场地算出的系数和 @BLUM. 的归一化参考权重各占一半。履历档位系数向 1 收缩 25%，降低档位对荣誉和高峰的叠加影响。
+- **对比同一时间点**，4.5 与沿用 4.4.3 规则的赛后重算入围者相同，前十顺序相同，前二十有七人换位。第 20 名 torzsi 领先 tN1R 2.471 分。两组都沿用 11 月 17 日已经计算的个人校正 H。
+- **2025 赛季回放**只检验可跨赛季复用的参数。固定 H 时，新旧规则均命中 19/20，平均绝对名次误差从 2.90 降至 2.75 位。该赛季参与过模型设计，尚需独立赛季检验。
 
-3.5 从获奖者和观察名单出发，使用整站 Rating、年度累计强队统计和团队名次。4.4.3 从逐图参赛者出发，能单独评价一名选手在哪个赛段、面对什么强度的对手打出了高峰。用同一截止日实算，资格人数从 **46 增至 177**。两版预测的 Top 20 成员相同，内部有 9 人名次不同；第 20 名均是 HeavyGod，第 21 名由 tN1R 变为 try。[逐项方法、Top 20 分数与历史检验](docs/COMPARE_3_5_4_4_3.md) · [177 人版本对照 CSV](docs/ranks_3_5_4_4_3.csv)
+[完整方法、回放对照与 EVP 补录](docs/MODEL_4_5.md) · [参数](config/season_4_5.json) · [赛事融合代码](htpm/fusion.py) · [新加坡数据](data/2026/singapore_20261213) · [2025 回放](output/forecast_4_5/replay_2025.json)
 
-## 从 GitHub 离线复算
+## 离线复算
 
-完整代码和发布输入在 `model/htpm-4.4-verified` 分支。首次获取用下面的命令；已有完整仓库可执行 `git fetch origin` 和 `git switch model/htpm-4.4-verified`。评分和测试使用 Python 标准库，本次快照的验证环境为 Windows CPython 3.9.13。
+主分支包含代码、输入和发布结果。复算与测试仅使用 Python 标准库。逐字节快照的验证环境为 Windows CPython 3.9.13，其他 Python 版本的浮点求和可能带来末位差异。
 
 ```powershell
-git clone --branch model/htpm-4.4-verified https://github.com/SHISGAY114514/hltv-top20-predictor.git
+git clone https://github.com/SHISGAY114514/hltv-top20-predictor.git
 cd hltv-top20-predictor
 $env:PYTHONHASHSEED='0'
 $env:PYTHONUTF8='1'
-python -B -m htpm validate --model 4.4.3
+python -B -m htpm validate
+python -B -m htpm build
+python -B -m htpm replay
+python -B -m unittest discover -s tests
 ```
 
-`build --model 4.4.3` 生成榜单，`validate --model 4.4.3` 核对存档，预期快照为 `36985ce4e8239e62`。公开仓库 CLI 省略 `--model` 时仍选择 4.3。4.4.3 只接受冻结输入；4.3 的新加坡赛后导入流程见其版本说明。复现 3.5 时运行 `python -B -m htpm build --model 4.1.1`，读取 `output/current/scores.json`，这个入口会一起重建 3.5 与 4.1.1。[3.5 原始分数](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/output/current/scores.json) · [4.3 赛后流程](docs/MODEL_4_3.md)
+省略 `--model` 运行 4.5。验证命令会复算并检查快照 `ff1f11db27284ec5` 的全榜、分项、权重和对照表。构建入口为 [output/forecast_4_5/latest.md](output/forecast_4_5/latest.md)。Python 可直接调用 `htpm.calculate()`。
+
+历史版本仍可显式选择。例如 `python -B -m htpm validate --model 4.4.3` 核对 11 月 17 日的 23 站冻结快照 `36985ce4e8239e62`。历史 [4.4.3 全榜](output/forecast_4_4_3/latest.md)、[长图](output/model_cards/HTPM-4.4.3-ranking.png)和[与 3.5 的对照](docs/COMPARE_3_5_4_4_3.md)保留。旧版 4.3 的在线导入需显式使用 `--model 4.3`。
 
 ## 版本与验证记录
 
 | 版本 | 可核对的主要变化 |
 |---|---|
+| [4.5](docs/MODEL_4_5.md) | 24 站五档融合，克卢日升档，纳入新加坡 MVP，EVP 待公布。 |
 | [4.4.3](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/model/htpm-4.4-verified/docs/MODEL_4_4_3.md) | 沃斯堡两张六进四地图移出季后赛筛选，10 人分数、5 人名次变化。 |
 | [4.4.2](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/docs/MODEL_4_4_2.md) | 按鹿特丹编辑年终评语限制本站计入 P 的峰值。 |
 | [4.4.1](https://github.com/SHISGAY114514/hltv-top20-predictor/blob/32eca4c96118324034ab15f5cb85377b6dc0cb55/docs/MODEL_4_4_1.md) | 统一两站履历倍率，区分整站观测和逐图样本，社区阶段表转作对照。 |

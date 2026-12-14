@@ -1,6 +1,8 @@
 * text=auto eol=lf
 # Keep the exact bytes of versioned inputs used in SHA-256 manifests.
 data/** -text
+# Preserve the published CSV/JSON CRLF byte hashes and check only actual spaces.
+data/2026/singapore_20261213/* whitespace=cr-at-eol
 config/** -text
 *.png binary
 *.gz binary

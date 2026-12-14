@@ -1,6 +1,6 @@
 # HTPM 4.4 · 2026-11-17 固定快照
 
-23 项主赛事已结束，其中只有科隆 Major。逐图档案有 301 名出场选手，4.3 和 4.4 各有相同的 177 人达到资格门槛。比较以 4.3 入围者的小写选手 ID 为键。新加坡尚未开赛。4.4 显式选择，默认的 4.3 入口继续支持赛后导入。[全榜](../output/forecast_4_4/latest.md) · [两版中文分析](../output/comparison_4_4/分析.md) · [177 人对照 CSV](../output/comparison_4_4/comparison.csv)
+23 项主赛事已结束，其中只有科隆 Major。逐图档案有 301 名出场选手，4.3 和 4.4 各有相同的 177 人达到资格门槛。比较以 4.3 入围者的小写选手 ID 为键。新加坡尚未开赛。4.4 显式选择，显式选择的 4.3 入口继续支持赛后导入。[全榜](../output/forecast_4_4/latest.md) · [两版中文分析](../output/comparison_4_4/分析.md) · [177 人对照 CSV](../output/comparison_4_4/comparison.csv)
 
 ## 七张地图的两种记录
 
