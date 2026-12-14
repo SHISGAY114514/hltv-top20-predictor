@@ -7,10 +7,11 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from .aggregate import score
+from .frozen_4_4 import BASELINE
 from .core import fingerprint, number, require
 from .major_import import DEFAULT_INPUT, import_event, link, read_json
 from .pipeline import ROOT, load, prepare
-from .season import features, season_inputs
+from .season import apply_year_end_peak_context, features, season_inputs
 from .season_forecast import metrics, predict, ranked
 
 DEST = ROOT/"output/forecast_4_2"
@@ -82,19 +83,60 @@ def additions(inputs, folder, audit, spec, config):
     return old,published,{"H":h_note,"R":r_note}
 
 
-def calculate(folder=None, today=None, model="4.2"):
+def calculate(folder=None, today=None, model="4.2", *, scenario=None):
     spec, config, weights = settings()
-    detailed=model=="4.3"
+    revision = model in BASELINE
+    update = revision and model != "4.4"
+    detailed = revision or model == "4.3"
+    require(scenario is None or model == "4.4" and scenario in {
+        "legacy_stage", "nested_opponents", "unknown_6_10", "no_vp", "equal_tiers"
+    } or model == "4.4.1" and scenario in {
+        "restore_R", "restore_event_multipliers", "matched_only", "previous_award_context"
+    }, "Unknown model scenario")
     if detailed:
         policy_config=load("config/season_4_3.json")
         config.update(policy_config)
         weights=[policy_config["weights"][k] for k in config["feature_order"]]
         spec={**spec,"version":policy_config["version"],"detailed_rosters":True}
+    exceptions = None
+    if revision:
+        from .frozen_4_4 import configure
+        exceptions = configure(config, load("config/season_4_4.json"), scenario)
+        if update:
+            old_factors = config["big_event_resume_adjustments"]
+            config.update(load("config/season_4_4_1.json"))
+            if scenario == "restore_event_multipliers":
+                config["big_event_resume_adjustments"] = old_factors
+            if scenario == "matched_only":
+                config["partial_event_ratings"] = False
+            if scenario == "restore_R":
+                config["community_stage_scoring"] = True
+        if model in ("4.4.2", "4.4.3"):
+            config.update(load("config/season_4_4_2.json"))
+        if model == "4.4.3":
+            config.update(load("config/season_4_4_3.json"))
+            exceptions = exceptions + config["additional_stage_exceptions"]
+        spec["version"] = config["version"]
     folder = Path(folder) if folder is not None else ROOT/DEFAULT_INPUT
     today = today or date.today()
-    inputs = season_inputs(2026,detailed_rosters=True) if detailed else season_inputs(2026)
+    if revision:
+        today = date.fromisoformat(config["cutoff"])
+        require(folder == ROOT/DEFAULT_INPUT and not any((folder/name).exists() for name in ("results.zip","vps.json")),
+                "4.4 requires the frozen pre-Singapore input")
+    inputs = season_inputs(2026, detailed_rosters=detailed, stage_exceptions=exceptions, preserve_unknown=revision,
+                           partial_event_ratings=config.get("partial_event_ratings", False))
+    if update and scenario != "previous_award_context":
+        for record in config["first_evp_evidence"]:
+            award = inputs[1][record["event"]]
+            require(award["evps"][:1] == [record["player"]]
+                    and inputs[0][record["event"]]["last_played"] <= record["published_on"] <= config["cutoff"]
+                    and record["source"].startswith("https://www.hltv.org/news/")
+                    and record["signal"] in ("close", "clear"), "Unverified first-EVP context")
+            award["first_evp_context"] = record
     base = load("config/model.json")
     meta = read_json(folder/"event.json")
+    if revision:
+        require(meta["as_of"] is None, "4.4 requires the frozen pre-Singapore input")
     if meta["as_of"] is None and (folder/"results.zip").is_file() and not meta["awards"].get("mvp"):
         meta["as_of"] = spec["end"]
     if meta["as_of"] is None:
@@ -117,8 +159,11 @@ def calculate(folder=None, today=None, model="4.2"):
         config["event_policies"]=event_policy(inputs,2026,config)
         apply_stage_context(inputs,config["event_policies"])
         audit["event_weights"]=config["event_policies"]
-        audit["confirmed_vps"]=attach_vps(inputs,records,audit["cutoff"])
+        audit["confirmed_vps"]=attach_vps(inputs, [] if scenario == "no_vp" else records, audit["cutoff"])
     rows = features(inputs,base,config,2026)
+    if config.get("year_end_peak_context"):
+        apply_year_end_peak_context(rows, inputs, config)
+        audit["year_end_peak_context"] = config["year_end_peak_context"]
     # Even with a fresh partial aggregate, alignment needs a usable shared distribution.
     alignment = None
     if old:
@@ -129,11 +174,23 @@ def calculate(folder=None, today=None, model="4.2"):
             adjustments["H"] = "共同样本不足以校准"
     if not old:
         alignment = (0.,0.,1.)
-    people,_ = predict(rows,weights,config,old,published,alignment,legacy=bool(old),article=bool(published))
-    baseline = load("output/forecast_4_1_1/scores.json")
+    score_r = bool(published) and config.get("community_stage_scoring", True)
+    if update and not score_r:
+        adjustments["R"] = "仅作敏感性对照，社区表缺少逐图清单及独立增益验证"
+    people,_ = predict(rows,weights,config,old,published,alignment,legacy=bool(old),article=score_r)
+    # Only the displayed comparison rank uses the archived release.
+    reference_dir = "forecast_" + BASELINE[model].replace(".", "_") if revision else None
+    baseline = (load(f"output/{reference_dir}/snapshot/{config['base_snapshot']}/scores.json")
+                if revision else load("output/forecast_4_1_1/scores.json"))
     previous = {p["id"]:p["rank"] for p in baseline["players"]}
     for p in people:
         p["snapshot_rank"] = previous.get(p["id"])
+    if revision:
+        audit["stage_exceptions"] = exceptions or []
+        audit["opponent_source"] = "Pre-map monthly global VRS top ten, three-player overlap"
+        audit["scenario"] = scenario
+        audit["input_hash"] = config["input_hash"]
+        audit["baseline_snapshot"] = config["base_snapshot"]
     majors = [k for k,e in inputs[0].items() if e["tier"] == "Major"]
     return {"version":spec["version"],**audit,"adjustments":adjustments,"weights":dict(zip(config["feature_order"],weights)),
             "scope":list(inputs[0]),"majors":majors,"major_share":config["tier_shares"]["Major"],"players":people}
@@ -195,7 +252,8 @@ def render(result):
         if group:
             lines.append(f"- 第 {start}–{start+len(group)-1} 名：" + "、".join(p["name"] for p in group))
     if "confirmed_vps" in result:
-        lines += ["",f"逐站核实的官方 VP 共 {result['confirmed_vps']} 人次。未点名的表现保留数据估计。名次变化以 4.2 的 11 月 17 日快照为基准。"]
+        reference_version = BASELINE.get(result["version"].removeprefix("HTPM-"), "4.2")
+        lines += ["",f"逐站核实的官方 VP 共 {result['confirmed_vps']} 人次。未点名的表现保留数据估计。名次变化以 {reference_version} 的 11 月 17 日快照为基准。"]
     if "maps" in result:
         lines += ["",f"新加坡实收 {result['series']} 场系列赛、{result['maps']} 张地图、{result['participants']} 名选手。"]
     lines += [
@@ -222,6 +280,8 @@ def render(result):
                 lines.append(f"- {name}：无主赛出场记录。")
         lines += ["- 高于下一位：" + compare(p,people[i+1] if i+1<len(people) else None,1),
                   "- 低于上一位：" + compare(p,people[i-1] if i else None,-1),""]
+    if result["version"].removeprefix("HTPM-") in BASELINE and lines[-1] == "":
+        lines.pop()
     return "\n".join(lines)+"\n"
 
 
@@ -243,6 +303,8 @@ def atomic_text(path, content):
 
 def publish(result, verify=False, dest=None):
     # Reports are immutable by content. Switch the reader entry point only after both files exist.
+    if result["version"].removeprefix("HTPM-") in BASELINE and dest is None:
+        dest = ROOT/"output"/("forecast_" + result["version"][5:].replace(".", "_"))
     dest=dest or (ROOT/"output/forecast_4_3" if result["version"]=="HTPM-4.3" else DEST)
     report = render(result)
     artifacts=[result,report]

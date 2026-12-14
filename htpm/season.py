@@ -7,6 +7,7 @@ from statistics import mean
 
 from .core import HIGH, require
 from .event_policy import quality_factor
+from .frozen_4_4 import BASELINE
 from .pipeline import ROOT, load
 
 
@@ -31,13 +32,14 @@ def regularized(cell, prior, prior_maps):
     return prior + cell["maps"]/(cell["maps"]+prior_maps)*(cell["index"]-prior)
 
 
-def mvp_quality(rows, config, overall):
+def mvp_quality(rows, config, overall, event_overall=None):
     playoff_rows = [r for r in rows if r[1] in ("playoff","final")]
     late = series_cell(playoff_rows, config)
     if len(playoff_rows)==len(rows):
         late["index"] = overall
     wins = shrunk([r[0] for r in rows if r[5]], overall, 5)
-    return .45*overall + .35*regularized(late,overall,4) + .20*wins
+    whole = overall if event_overall is None else event_overall
+    return .45*whole + .35*regularized(late,overall,4) + .20*wins
 
 
 def event_signals(inputs, config):
@@ -49,10 +51,15 @@ def event_signals(inputs, config):
             cell = series_cell(rows,config)
             index_value = cell["index"]
             rating = catalog[event].get("event_ratings",{}).get(pid)
+            partial = catalog[event].get("partial_ratings", {}).get(pid)
+            if partial:
+                rating = partial["rating"]
             if rating is not None:
                 measured = 50+(rating-config["rating_center"])/config["rating_index_slope"]
                 index_value = cell["box_index"]+config["measured_series_share"]*(measured-cell["box_index"])
-            quality = mvp_quality(rows,config,index_value)
+            # The longer event observation cannot replace a stage or map-win sample.
+            local = cell["index"] if partial else index_value
+            quality = mvp_quality(rows,config,local,index_value)
             quality_with_overall = .70*quality+.30*index_value
             signals[pid,event] = (index_value,quality,quality_with_overall)
             if len(rows)>=config["peak_min_maps"]:
@@ -76,7 +83,7 @@ def index(row):
             + .55*(float(row["adr"])-74) + .30*(float(row["kast"])-72))
 
 
-def season_inputs(year, detailed_rosters=False):
+def season_inputs(year, detailed_rosters=False, stage_exceptions=None, preserve_unknown=False, partial_event_ratings=False):
     catalog = {e["event"]: e for e in load("data/reference/season_stage_catalog.json")[str(year)]}
     formats=load("data/reference/event_formats_4_3.json")[str(year)] if detailed_rosters else {}
     if year == 2025:
@@ -101,6 +108,9 @@ def season_inputs(year, detailed_rosters=False):
     lineup_rows=defaultdict(list)
     series = {(r["event"],r["match"]):r for r in load(f"data/{year}/series_ratings.json")["series"]}
     cap_date = str(year)+"-12-31" if year == 2025 else load("config/season_model.json")["cutoff"]
+    exceptions = {(e["event"], e["match"]): e for e in stage_exceptions or ()}
+    require(len(exceptions) == len(stage_exceptions or ()), "Duplicate stage exception")
+    observed = defaultdict(set)
     with gzip.open(ROOT/"data"/str(year)/"stage_maps.csv.gz","rt",encoding="utf8") as stream:
         for r in csv.DictReader(stream):
             require(r["date"][:4] == str(year) and r["date"] <= cap_date and r["event"] in catalog,
@@ -117,8 +127,20 @@ def season_inputs(year, detailed_rosters=False):
             measured = series.get((r["event"],r["match"]))
             if measured:
                 require(measured["stage"] == r["stage"] and pid in measured["ratings"], "Series mismatch")
-            stats[pid][r["event"]].append((index(r), r["stage"], r["venue"], int(r["opponent_rank"] or 99), r["team"], int(r["win"]),
+            stage = r["stage"]
+            key = r["event"], r["match"]
+            if key in exceptions:
+                rule = exceptions[key]
+                require(stage == rule["raw_stage"] and r["map"] in rule["maps"]
+                        and rule["official_playoff"] is False
+                        and rule["phase"] in ("placement", "quarterfinal"), "Stage exception mismatch")
+                stage = rule["phase"]
+                observed[key].add(r["map"])
+            rank = int(r["opponent_rank"]) if r["opponent_rank"] else (None if preserve_unknown else 99)
+            stats[pid][r["event"]].append((index(r), stage, r["venue"], rank, r["team"], int(r["win"]),
                                           measured["ratings"][pid] if measured else None, None))
+    for key, rule in exceptions.items():
+        require(observed[key] == set(rule["maps"]), "Missing maps for stage exception " + str(key))
     if year == 2026:
         for p in load("data/2026/aggregate_snapshot.json")["players"]:
             for e in p["events"]:
@@ -128,6 +150,14 @@ def season_inputs(year, detailed_rosters=False):
                     catalog[event].setdefault("event_ratings",{})[p["id"]]=e["rating"]
                     if len({r[1] for r in rows})==1:
                         stats[p["id"]][event]=[(*r[:7],e["rating"]) for r in rows]
+                elif (partial_event_ratings and rows and len(rows) < e["maps"]
+                      and e["rating"] is not None and catalog[event]["start"] is None
+                      and formats[event]["qualifying"] == "not_scored"):
+                    require(p["retrieved_on"] <= cap_date, "Late event rating")
+                    catalog[event].setdefault("partial_ratings", {})[p["id"]] = {
+                        "rating": e["rating"], "maps": e["maps"], "source": p["event_source"],
+                        "as_of": p["retrieved_on"], "archived_maps": len(rows),
+                    }
     standings=load("data/reference/vrs_top10_monthly.json")
     for event,teams in rosters.items():
         stamp=max(k for k in standings if k<starts[event])
@@ -143,6 +173,41 @@ def season_inputs(year, detailed_rosters=False):
     finals = {e["event"]:set(e["finalists"]) for e in load("data/reference/stage_collection_audit.json")["events"]
               if e["year"] == str(year)}
     return catalog,awards,stats,names,finals
+
+
+def annual_peak(events, config):
+    best=sorted(events,key=lambda e:-e["peak"])
+    peak=.55*best[0]["peak"]+.30*(best[1]["peak"] if len(best)>1 else 50)
+    # Every event can supply a peak, including performances that earned no award.
+    peak+=.15*(best[2]["peak"] if len(best)>2 else 50)
+    high_peak = next((e["peak"] for e in best if e["tier"] in HIGH),50.)
+    peak += config["top_tier_peak_share"]*(high_peak-peak)
+    return peak
+
+
+def apply_year_end_peak_context(rows, inputs, config):
+    """Limit the credited peak for challengers explicitly compared to the MVP at year end."""
+    catalog, awards = inputs[:2]
+    players = {row["id"]: row for row in rows}
+    for event, record in config["year_end_peak_context"].items():
+        award = awards[event]
+        winner = record["mvp"]
+        peers = record["evps"]
+        ordered_peers = [pid for pid in award["evps"] if pid in peers]
+        require(winner == award["mvp"] and peers and peers == ordered_peers
+                and record["source"] == award["source"]
+                and catalog[event]["last_played"] <= record["published_on"] <= config["cutoff"],
+                "Invalid year-end peak comparison for " + event)
+        observations = {}
+        for pid in [winner, *peers]:
+            matches = [e for e in players.get(pid, {}).get("events", []) if e["event"] == event]
+            require(len(matches) == 1, "Missing event peak for " + pid)
+            observations[pid] = matches[0]
+        ceiling = observations[winner]["peak"]
+        for pid, observation in observations.items():
+            observation["raw_peak"] = observation["peak"]
+            observation["peak"] = min(observation["raw_peak"], ceiling)
+            players[pid]["features"]["P"] = clip(annual_peak(players[pid]["events"], config))
 
 
 def features(inputs, base, config, year, near=True, venue=True, tier_override=None, within_tier=True, peak_proximity=True):
@@ -221,6 +286,8 @@ def features(inputs, base, config, year, near=True, venue=True, tier_override=No
         awarded_events = {award["event"] for award in ledgers}
         tier_values=defaultdict(list)
         opponents,top5,elite,late,elite_late,arena,studio,final,all_maps=[],[],[],[],[],[],[],[],[]
+        next_five, unknown_ranks = [], []
+        known_outside = 0
         events=[]
         stage_values=defaultdict(list)
         tier_rows = defaultdict(list)
@@ -261,14 +328,25 @@ def features(inputs, base, config, year, near=True, venue=True, tier_override=No
             all_maps.extend(values)
             for value,stage,place,rank,team,won,_,_whole in rows:
                 if won: winning_maps.append(value)
-                if rank<=10: opponents.append(value)
-                if rank<=5: top5.append(value)
+                if rank is None:
+                    unknown_ranks.append(value)
+                    if config.get("assume_unknown_6_10"):
+                        opponents.append(value)
+                        rank = 10
+                elif rank <= 10:
+                    opponents.append(value)
+                    if rank <= 5:
+                        top5.append(value)
+                    else:
+                        next_five.append(value)
+                else:
+                    known_outside += 1
                 if tier in HIGH: elite.append(value)
                 if stage in ("playoff","final"):
                     late.append(value)
                     if tier in HIGH: elite_late.append(value)
                     if tier!="Medium": big_late.append(value)
-                    if rank<=10: late_strong.append(value)
+                    if rank is not None and rank<=10: late_strong.append(value)
                 if place=="arena": arena.append(value)
                 if place=="studio": studio.append(value)
                 if stage=="final": final.append(value)
@@ -322,6 +400,9 @@ def features(inputs, base, config, year, near=True, venue=True, tier_override=No
                                mvp=awards[event]["mvp"],mvp_gap=gap,proximity_basis=basis,peak_multiplier=multiplier,
                                peak_factor=peak_factor,event_rating=full_rating,peak_class=peak_class,peak_quality=peak_quality,
                                field_peak_threshold=threshold,source=awards[event]["source"]))
+            partial = catalog[event].get("partial_ratings", {}).get(pid)
+            if partial:
+                events[-1]["whole_event_observation"] = partial
         if not events:
             continue
         n=len(all_maps)
@@ -343,6 +424,8 @@ def features(inputs, base, config, year, near=True, venue=True, tier_override=No
                 ("playoff",tier_playoffs[tier]),
                 ("final",[r for r in rows if r[1]=="final"]),
                 ("placement",[r for r in rows if r[1]=="placement"]))}
+            if config.get("version", "").removeprefix("HTPM-") in BASELINE:
+                matrix[tier]["quarterfinal_outside_filter"] = series_cell([r for r in rows if r[1]=="quarterfinal"], config)
             group = regularized(matrix[tier]["group"],50.,params["prior_maps"])
             playoff = regularized(matrix[tier]["playoff"],50.,params["prior_maps"])
             if policies:
@@ -351,7 +434,13 @@ def features(inputs, base, config, year, near=True, venue=True, tier_override=No
                     return 50+sum(n*delta for n,delta in cells)/(params["prior_maps"]+sum(n for n,_ in cells))
                 group,playoff=weighted_phase("group"),weighted_phase("playoff")
             stage_score += tier_share*(config["group_share"]*group+(1-config["group_share"])*playoff)
-        o_score=.55*shrunk(top5,50,30)+.45*shrunk(opponents,50,25)
+        bands = config.get("opponent_bands")
+        if bands:
+            six_to_ten = next_five + unknown_ranks if config.get("assume_unknown_6_10") else next_five
+            o_score = sum(bands[key]["share"] * shrunk(values, 50, bands[key]["prior_maps"])
+                          for key, values in (("1-5", top5), ("6-10", six_to_ten)))
+        else:
+            o_score=.55*shrunk(top5,50,30)+.45*shrunk(opponents,50,25)
         phase=.80*shrunk(big_late,shrunk(all_maps,50,45),18)+.20*shrunk(late,average,18)
         # Overlapping groups share a fixed budget. Missing slices contribute zero residual.
         pressure=phase+config["elite_playoff_residual"]*(shrunk(elite_late,phase,15)-phase)+.15*(shrunk(final,phase,12)-phase)
@@ -361,12 +450,7 @@ def features(inputs, base, config, year, near=True, venue=True, tier_override=No
             joint=min(len(arena),len(studio))
             pressure+=.20*(shrunk(arena,phase,18)-phase)+.05*joint/(joint+18)*contrast
         pressure += config["tier_stage_share_of_K"]*(stage_score-pressure)
-        best=sorted(events,key=lambda e:-e["peak"])
-        peak=.55*best[0]["peak"]+.30*(best[1]["peak"] if len(best)>1 else 50)
-        # Every event can supply a peak, including performances that earned no award.
-        peak+=.15*(best[2]["peak"] if len(best)>2 else 50)
-        high_peak = next((e["peak"] for e in best if e["tier"] in HIGH),50.)
-        peak += config["top_tier_peak_share"]*(high_peak-peak)
+        peak=annual_peak(events,config)
         good=sum(e["index"]>=50 for e in events)
         floor=(sum(v>=35 for v in all_maps)+12*.75)/(n+12)
         resilience=.75*(good+2.6)/(len(events)+4)+.25*floor
@@ -383,4 +467,13 @@ def features(inputs, base, config, year, near=True, venue=True, tier_override=No
                             event_credit=event_credit,resume_points=resume_points,good_events=good,details={key:detail(rows) for key,rows in
                             zip(("main","elite","top10","top5","playoff","elite_playoff","arena","studio","final","pressure_top10","won","big_playoff"),
                                 (all_maps,elite,opponents,top5,late,elite_late,arena,studio,final,late_strong,winning_maps,big_late))}))
+        if config.get("version", "").removeprefix("HTPM-") in BASELINE:
+            # Keep observed coverage independent of the counterfactual used for scoring.
+            results[-1]["vrs_coverage"] = {
+                "top5": len(top5), "six_to_ten": len(next_five),
+                "known_outside": known_outside, "unmatched": len(unknown_ranks), "total": n,
+                "resolved_fraction": (n-len(unknown_ranks))/n,
+            }
+            results[-1]["details"]["vrs_6_10"] = detail(next_five)
+            results[-1]["details"]["vrs_unmatched"] = detail(unknown_ranks)
     return results
