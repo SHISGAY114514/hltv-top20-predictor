@@ -84,6 +84,10 @@ def additions(inputs, folder, audit, spec, config):
 
 
 def calculate(folder=None, today=None, model="4.2", *, scenario=None):
+    if model == "4.6":
+        from .forecast_4_6 import calculate as current
+        require(scenario is None, "Unknown model scenario")
+        return current(folder, today)
     if model == "4.5":
         from .forecast_4_5 import calculate as current
         require(scenario is None, "Unknown model scenario")
@@ -314,6 +318,9 @@ def atomic_text(path, content):
 
 def publish(result, verify=False, dest=None):
     # Reports are immutable by content. Switch the reader entry point only after both files exist.
+    if result["version"] == "HTPM-4.6":
+        from .report_4_6 import publish as publish_current
+        return publish_current(result, verify=verify, dest=dest)
     fusion = result["version"] == "HTPM-4.5"
     if fusion and dest is None:
         dest = ROOT/"output/forecast_4_5"
@@ -345,6 +352,9 @@ def publish(result, verify=False, dest=None):
     if fusion:
         files.insert(-1, (folder/"comparison.csv", comparison))
         files[-1] = (files[-1][0], files[-1][1] + f"\n[同日 4.4.3 对照表]({folder.relative_to(dest).as_posix()}/comparison.csv)\n")
+    if fusion and result["state"] == "provisional" and not result["custom_input"]:
+        # Reproducing the archived release must not move the current entry point.
+        files = [(p, v) for p, v in files if p != dest/"latest.md"]
     for path,value in files:
         if verify:
             require(path.is_file() and path.read_text(encoding="utf-8")==value, f"与复算结果不符 {path}")

@@ -9,10 +9,10 @@ from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
 
-import htpm
+from htpm import forecast_4_5 as htpm
 from htpm.core import DataError, fingerprint
 from htpm.forecast_4_2 import publish
-from htpm.forecast_4_5 import DEFAULT_INPUT, RELEASE_SNAPSHOT, context, score_policy
+from htpm.forecast_4_5 import PROVISIONAL_INPUT as DEFAULT_INPUT, PROVISIONAL_SNAPSHOT as RELEASE_SNAPSHOT, context, score_policy
 from htpm.fusion import blend, set_shares
 from htpm.pipeline import load
 from htpm.replay_4_5 import evaluate
@@ -21,12 +21,12 @@ from htpm.replay_4_5 import evaluate
 class FusionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.result = htpm.calculate()
+        cls.result = htpm.calculate(DEFAULT_INPUT)
         cls.people = [p for p in cls.result["players"] if p["eligible"]]
         cls.policies = cls.result["event_weights"]
 
     def test_release_and_comparison(self):
-        self.assertEqual((htpm.__version__, self.result["version"]), ("4.5", "HTPM-4.5"))
+        self.assertEqual((htpm.VERSION, self.result["version"]), ("4.5", "HTPM-4.5"))
         self.assertEqual((self.result["cutoff"], self.result["h_cutoff"]), ("2026-12-13", "2026-11-17"))
         self.assertEqual((len(self.result["players"]), len(self.people)), (303, 185))
         path = publish(self.result, verify=True)

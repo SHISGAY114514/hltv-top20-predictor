@@ -1,0 +1,160 @@
+{
+  "retrieved_on": "2026-12-21",
+  "method": "各站官方评语的中文摘要。signal 是 HTPM 的定性编码，非 HLTV 的内部等级。赛前或决赛前曾领跑本身不触发额外补分。",
+  "evidence": [
+    {
+      "event": "BLAST Bounty 2026 Season 1 Finals",
+      "player": "niko",
+      "signal": "weak_mvp",
+      "source": "https://www.hltv.org/news/43729/the-evp-and-all-stars-of-blast-bounty-2026-season-1-finals",
+      "note": "HLTV 明说这枚 MVP 弱于很多赛制更长或个人表现更突出的赛事 EVP。仅校正这枚奖项。"
+    },
+    {
+      "event": "IEM Kraków 2026",
+      "player": "donk",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/43853/the-evps-and-all-stars-of-iem-krakow-2026",
+      "note": "HLTV 形容 donk 是很强的 EVP，但 ZywOo 打破个人大赛纪录，半决赛出局的 donk 没有赢得 MVP。"
+    },
+    {
+      "event": "PGL Cluj-Napoca 2026",
+      "player": "flamez",
+      "signal": "contender",
+      "source": "https://www.hltv.org/news/43957/the-evps-and-all-stars-of-pgl-cluj-napoca-2026",
+      "note": "克卢日存在 MVP 竞争，flameZ 决赛发挥突出，但最终整站相差约 0.10。"
+    },
+    {
+      "event": "ESL Pro League Season 23 Finals",
+      "player": "w0nderful",
+      "signal": "contender",
+      "source": "https://www.hltv.org/news/44111/the-evps-and-all-stars-of-esl-pro-league-season-23-finals",
+      "note": "六次淘汰赛高峰让 w0nderful 进入实际 MVP 讨论，线上阶段没有计入单站评奖。"
+    },
+    {
+      "event": "BLAST Open Rotterdam 2026",
+      "player": "zywoo",
+      "signal": "similar",
+      "source": "https://www.hltv.org/news/44217/the-evps-and-all-stars-of-blast-open-rotterdam-2026",
+      "note": "HLTV 明说 ropz、ZywOo 和 flameZ 在年终 TOP 20 会得到相近的认可。"
+    },
+    {
+      "event": "BLAST Open Rotterdam 2026",
+      "player": "flamez",
+      "signal": "similar",
+      "source": "https://www.hltv.org/news/44217/the-evps-and-all-stars-of-blast-open-rotterdam-2026",
+      "note": "HLTV 明说 ropz、ZywOo 和 flameZ 在年终 TOP 20 会得到相近的认可。"
+    },
+    {
+      "event": "PGL Bucharest 2026",
+      "player": "dziugss",
+      "signal": "close",
+      "source": "https://www.hltv.org/news/44393/the-evps-and-all-stars-of-pgl-bucharest-2026",
+      "note": "HLTV 明确称 MVP 争夺接近，cmtry 凭胜图及决赛表现胜出。"
+    },
+    {
+      "event": "IEM Rio 2026",
+      "player": "m0nesy",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/44442/the-evps-and-all-stars-of-iem-rio-2026",
+      "note": "HLTV 把里约 MVP 的决定形容为 straightforward，ZywOo 拉开了差距。"
+    },
+    {
+      "event": "BLAST Rivals 2026 Season 1",
+      "player": "flamez",
+      "signal": "close",
+      "source": "https://www.hltv.org/news/44521/the-evps-and-all-stars-of-blast-rivals-2026-season-1",
+      "note": "HLTV 明说 ZywOo 与 flameZ 在沃思堡的 MVP 竞争接近。"
+    },
+    {
+      "event": "PGL Astana 2026",
+      "player": "m0nesy",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/44653/the-evps-and-all-stars-of-pgl-astana-2026",
+      "note": "m0NESY 决赛前有机会，决赛后 HLTV 评价他与 donk 相差很远。"
+    },
+    {
+      "event": "CS Asia Championships 2026",
+      "player": "kyousuke",
+      "signal": "contender",
+      "source": "https://www.hltv.org/news/44725/the-evps-and-all-stars-of-cs-asia-championship-2026",
+      "note": "HLTV 认为 kyousuke 凭淘汰赛和决赛表现，离第一枚 MVP 不远。"
+    },
+    {
+      "event": "IEM Cologne Major 2026",
+      "player": "kyousuke",
+      "signal": "contender",
+      "source": "https://www.hltv.org/news/44989/the-evps-and-all-stars-of-iem-cologne-major-2026",
+      "note": "HLTV 认为 Falcons 三位主力输出难分高下，三人都会得到很高的年度认可，kyousuke 列第一 EVP。"
+    },
+    {
+      "event": "IEM Cologne Major 2026",
+      "player": "niko",
+      "signal": "contender",
+      "source": "https://www.hltv.org/news/44989/the-evps-and-all-stars-of-iem-cologne-major-2026",
+      "note": "同一评语覆盖 NiKo。HLTV 提到胜局贡献偏低，保留队内第三及第二 EVP 的差距。"
+    },
+    {
+      "event": "Esports World Cup 2026",
+      "player": "try",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/45425/the-evps-and-all-stars-of-esports-world-cup-2026",
+      "note": "HLTV 指出 donk 在 EWC 的统治性表现，第一 EVP 没有接近 MVP 的明确证据。"
+    },
+    {
+      "event": "BLAST Open Porto 2026",
+      "player": "sh1ro",
+      "signal": "close",
+      "source": "https://www.hltv.org/news/45474/the-evps-and-all-stars-of-blast-open-porto-2026",
+      "note": "HLTV 称这是 sh1ro 最接近 MVP 的一次，并在全明星段落中称他和 donk 为共同 MVP。正式奖章仍只给 donk。"
+    },
+    {
+      "event": "FISSURE Playground 3",
+      "player": "nertz",
+      "signal": "contender",
+      "source": "https://www.hltv.org/news/45563/the-evps-and-all-stars-of-fissure-playground-3",
+      "note": "HLTV 明确将 NertZ 称为 MVP 竞争者，肯定他持续的单图高峰。"
+    },
+    {
+      "event": "StarLadder StarSeries Fall 2026",
+      "player": "kscerato",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/45564/the-evps-and-all-stars-of-starladder-starseries-fall-2026",
+      "note": "HLTV 明说决赛开始后 MVP 几乎没有争议，第一 EVP 不追加争奖分。"
+    },
+    {
+      "event": "ESL Pro League Season 24",
+      "player": "flamez",
+      "signal": "close",
+      "source": "https://www.hltv.org/news/45751/the-evps-and-all-stars-of-esl-pro-league-s24",
+      "note": "HLTV 将 flameZ 评为最接近阻止 ZywOo 夺得 MVP 的选手，沿用旧版的接近判断。"
+    },
+    {
+      "event": "Thunderpick World Championship 2026",
+      "player": "magnojez",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/45767/the-evp-and-all-stars-of-thunderpick-world-championship-2026",
+      "note": "HLTV 高度评价 Magnojez 的淘汰赛，但 KSCERATO 状态尤其突出，沿用颁奖文的明确领先判断。"
+    },
+    {
+      "event": "IEM Beijing 2026",
+      "player": "w0nderful",
+      "signal": "contender",
+      "source": "https://www.hltv.org/news/45948/the-evps-and-all-stars-of-iem-beijing-2026",
+      "note": "HLTV 认为 xertioN 的淘汰赛表现阻止了 w0nderful 罕见的季军 MVP。"
+    },
+    {
+      "event": "BLAST Rivals 2026 Season 2",
+      "player": "molodoy",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/45998/the-evps-and-all-stars-of-blast-rivals-2026-season-2",
+      "note": "HLTV 强调 KSCERATO 在十图中有八次突出表现，统治了香港站。"
+    },
+    {
+      "event": "PGL Major Singapore 2026",
+      "player": "kscerato",
+      "signal": "clear",
+      "source": "https://www.hltv.org/news/46252/the-evps-and-all-stars-of-pgl-major-singapore-2026",
+      "note": "HLTV 明确肯定 molodoy 的领先优势，并肯定 KSCERATO 的高质量 EVP。"
+    }
+  ]
+}

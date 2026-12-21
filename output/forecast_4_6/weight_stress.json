@@ -1,0 +1,934 @@
+{
+  "version": "HTPM-4.6",
+  "config": "977ff94baa0546b31f97ffdeab3fb9b23c8502e2b3f789a028effd24ebaf0b79",
+  "part_order": "AEOKPCN",
+  "interpretation": "固定各分项，只联动七项年度权重，总和 100。整数格点均逐一枚举，计数不代表概率。",
+  "radius_contract": "每项最大增减按百分点计。打平半径不超过最小主权重时精确，超出只给下界。",
+  "exact_up_to": 4,
+  "continuous_cuts": {
+    "1": {
+      "leader": "zywoo",
+      "challenger": "molodoy",
+      "margin": 19.043662384492038,
+      "loss_per_point": 0.6917232003546231,
+      "decrease": [
+        "K",
+        "O",
+        "A"
+      ],
+      "increase": [
+        "C",
+        "N",
+        "P"
+      ],
+      "radius_lower_bound": 27.530755618329696,
+      "gap_at_two": 17.66021598378279
+    },
+    "2": {
+      "leader": "donk",
+      "challenger": "m0nesy",
+      "margin": 6.841585034988029,
+      "loss_per_point": 0.28980749975243114,
+      "decrease": [
+        "K",
+        "P",
+        "A"
+      ],
+      "increase": [
+        "C",
+        "N",
+        "O"
+      ],
+      "radius_lower_bound": 23.607342946033047,
+      "gap_at_two": 6.261970035483166
+    },
+    "3": {
+      "leader": "m0nesy",
+      "challenger": "kscerato",
+      "margin": 1.7716704378304655,
+      "loss_per_point": 0.26648180093738416,
+      "decrease": [
+        "C",
+        "E",
+        "O"
+      ],
+      "increase": [
+        "P",
+        "A",
+        "N"
+      ],
+      "radius_lower_bound": 6.648373103147704,
+      "gap_at_two": 1.2387068359556972
+    },
+    "4": {
+      "leader": "m0nesy",
+      "challenger": "molodoy",
+      "margin": 4.412739203151361,
+      "loss_per_point": 0.3465942349696557,
+      "decrease": [
+        "K",
+        "E",
+        "O"
+      ],
+      "increase": [
+        "P",
+        "N",
+        "A"
+      ],
+      "radius_lower_bound": 12.731715527633332,
+      "gap_at_two": 3.719550733212049
+    },
+    "5": {
+      "leader": "molodoy",
+      "challenger": "flamez",
+      "margin": 3.523202123239237,
+      "loss_per_point": 0.32783620322029416,
+      "decrease": [
+        "E",
+        "A",
+        "P"
+      ],
+      "increase": [
+        "O",
+        "K",
+        "N"
+      ],
+      "radius_lower_bound": 10.7468366477871,
+      "gap_at_two": 2.8675297167986487
+    },
+    "6": {
+      "leader": "molodoy",
+      "challenger": "ropz",
+      "margin": 4.724498807347864,
+      "loss_per_point": 0.41034748209132393,
+      "decrease": [
+        "E",
+        "A",
+        "P"
+      ],
+      "increase": [
+        "O",
+        "K",
+        "N"
+      ],
+      "radius_lower_bound": 11.513410008682383,
+      "gap_at_two": 3.903803843165216
+    },
+    "7": {
+      "leader": "molodoy",
+      "challenger": "insani",
+      "margin": 25.104757349658186,
+      "loss_per_point": 1.5721473676312403,
+      "decrease": [
+        "P",
+        "A",
+        "N"
+      ],
+      "increase": [
+        "O",
+        "C",
+        "E"
+      ],
+      "radius_lower_bound": 15.968450456068638,
+      "gap_at_two": 21.960462614395706
+    },
+    "8": {
+      "leader": "w0nderful",
+      "challenger": "sh1ro",
+      "margin": 1.4013389931043534,
+      "loss_per_point": 0.15291866662692874,
+      "decrease": [
+        "C",
+        "K",
+        "A"
+      ],
+      "increase": [
+        "O",
+        "P",
+        "N"
+      ],
+      "radius_lower_bound": 9.163949856580686,
+      "gap_at_two": 1.0955016598504959
+    },
+    "9": {
+      "leader": "sh1ro",
+      "challenger": "latto",
+      "margin": 5.256983740039026,
+      "loss_per_point": 0.40130292832948466,
+      "decrease": [
+        "P",
+        "A",
+        "N"
+      ],
+      "increase": [
+        "K",
+        "O",
+        "C"
+      ],
+      "radius_lower_bound": 13.099789134164618,
+      "gap_at_two": 4.454377883380056
+    },
+    "10": {
+      "leader": "niko",
+      "challenger": "kyousuke",
+      "margin": 0.2819118847619322,
+      "loss_per_point": 0.25587619804553186,
+      "decrease": [
+        "C",
+        "A",
+        "P"
+      ],
+      "increase": [
+        "O",
+        "K",
+        "E"
+      ],
+      "radius_lower_bound": 1.1017511082127593,
+      "gap_at_two": -0.22984051132913152
+    },
+    "11": {
+      "leader": "niko",
+      "challenger": "latto",
+      "margin": 1.9211024867831057,
+      "loss_per_point": 0.48665345731730525,
+      "decrease": [
+        "A",
+        "P",
+        "N"
+      ],
+      "increase": [
+        "O",
+        "K",
+        "C"
+      ],
+      "radius_lower_bound": 3.947578010383924,
+      "gap_at_two": 0.9477955721484952
+    },
+    "12": {
+      "leader": "heavygod",
+      "challenger": "latto",
+      "margin": 0.2690246218067216,
+      "loss_per_point": 0.3738561993394717,
+      "decrease": [
+        "E",
+        "P",
+        "N"
+      ],
+      "increase": [
+        "K",
+        "O",
+        "C"
+      ],
+      "radius_lower_bound": 0.7195938499402543,
+      "gap_at_two": -0.47868777687222175
+    },
+    "13": {
+      "leader": "b1t",
+      "challenger": "latto",
+      "margin": 0.07065822818655221,
+      "loss_per_point": 0.24640053476825866,
+      "decrease": [
+        "E",
+        "C",
+        "N"
+      ],
+      "increase": [
+        "O",
+        "K",
+        "A"
+      ],
+      "radius_lower_bound": 0.2867616673519266,
+      "gap_at_two": -0.4221428413499651
+    },
+    "14": {
+      "leader": "latto",
+      "challenger": "makazze",
+      "margin": 0.09218763657234064,
+      "loss_per_point": 0.42087481528748516,
+      "decrease": [
+        "E",
+        "K",
+        "O"
+      ],
+      "increase": [
+        "N",
+        "A",
+        "P"
+      ],
+      "radius_lower_bound": 0.21903813966480845,
+      "gap_at_two": -0.7495619940026297
+    },
+    "15": {
+      "leader": "latto",
+      "challenger": "spinx",
+      "margin": 0.4060956138908267,
+      "loss_per_point": 0.404285624213766,
+      "decrease": [
+        "C",
+        "K",
+        "O"
+      ],
+      "increase": [
+        "N",
+        "A",
+        "P"
+      ],
+      "radius_lower_bound": 1.004477007265793,
+      "gap_at_two": -0.4024756345367053
+    },
+    "16": {
+      "leader": "latto",
+      "challenger": "wicadia",
+      "margin": 0.7622353203962575,
+      "loss_per_point": 0.4572358451467243,
+      "decrease": [
+        "K",
+        "C",
+        "O"
+      ],
+      "increase": [
+        "N",
+        "P",
+        "A"
+      ],
+      "radius_lower_bound": 1.6670506664928266,
+      "gap_at_two": -0.15223636989719103
+    },
+    "17": {
+      "leader": "latto",
+      "challenger": "xertion",
+      "margin": 1.949034675669843,
+      "loss_per_point": 0.4164673949254212,
+      "decrease": [
+        "E",
+        "K",
+        "O"
+      ],
+      "increase": [
+        "N",
+        "C",
+        "A"
+      ],
+      "radius_lower_bound": 4.679921404216688,
+      "gap_at_two": 1.1160998858190005
+    },
+    "18": {
+      "leader": "xertion",
+      "challenger": "xfl0ud",
+      "margin": 3.726201035234155,
+      "loss_per_point": 0.5731734520150564,
+      "decrease": [
+        "C",
+        "A",
+        "N"
+      ],
+      "increase": [
+        "O",
+        "K",
+        "E"
+      ],
+      "radius_lower_bound": 6.50100073919033,
+      "gap_at_two": 2.579854131204042
+    },
+    "19": {
+      "leader": "yekindar",
+      "challenger": "xfl0ud",
+      "margin": 1.199202869458098,
+      "loss_per_point": 0.5980736380240912,
+      "decrease": [
+        "P",
+        "A",
+        "N"
+      ],
+      "increase": [
+        "O",
+        "K",
+        "E"
+      ],
+      "radius_lower_bound": 2.0051090588443437,
+      "gap_at_two": 0.00305559340991568
+    },
+    "20": {
+      "leader": "xfl0ud",
+      "challenger": "dem0n",
+      "margin": 0.394996052992191,
+      "loss_per_point": 0.5224653486674481,
+      "decrease": [
+        "A",
+        "O",
+        "C"
+      ],
+      "increase": [
+        "N",
+        "P",
+        "K"
+      ],
+      "radius_lower_bound": 0.7560234453818448,
+      "gap_at_two": -0.6499346443427052
+    }
+  },
+  "grids": {
+    "1": {
+      "max_shift": 1,
+      "runs": 393,
+      "same_order_top20": 150,
+      "additions": {
+        "dem0n": 11
+      },
+      "occupants": {
+        "1": {
+          "zywoo": 393
+        },
+        "4": {
+          "kscerato": 393
+        },
+        "10": {
+          "niko": 393
+        },
+        "19": {
+          "yekindar": 393
+        },
+        "20": {
+          "dem0n": 11,
+          "xfl0ud": 382
+        },
+        "21": {
+          "dem0n": 382,
+          "xfl0ud": 11
+        }
+      },
+      "players": {
+        "zywoo": {
+          "best": 1,
+          "worst": 1,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "1": 393
+          }
+        },
+        "donk": {
+          "best": 2,
+          "worst": 2,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "2": 393
+          }
+        },
+        "m0nesy": {
+          "best": 3,
+          "worst": 3,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "3": 393
+          }
+        },
+        "kscerato": {
+          "best": 4,
+          "worst": 4,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "4": 393
+          }
+        },
+        "molodoy": {
+          "best": 5,
+          "worst": 5,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "5": 393
+          }
+        },
+        "flamez": {
+          "best": 6,
+          "worst": 6,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "6": 393
+          }
+        },
+        "ropz": {
+          "best": 7,
+          "worst": 7,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "7": 393
+          }
+        },
+        "w0nderful": {
+          "best": 8,
+          "worst": 8,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "8": 393
+          }
+        },
+        "sh1ro": {
+          "best": 9,
+          "worst": 9,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "9": 393
+          }
+        },
+        "niko": {
+          "best": 10,
+          "worst": 10,
+          "top10": 393,
+          "top20": 393,
+          "ranks": {
+            "10": 393
+          }
+        },
+        "kyousuke": {
+          "best": 11,
+          "worst": 11,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "11": 393
+          }
+        },
+        "heavygod": {
+          "best": 12,
+          "worst": 13,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "12": 380,
+            "13": 13
+          }
+        },
+        "b1t": {
+          "best": 13,
+          "worst": 14,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "13": 268,
+            "14": 125
+          }
+        },
+        "latto": {
+          "best": 12,
+          "worst": 15,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "12": 13,
+            "13": 106,
+            "14": 154,
+            "15": 120
+          }
+        },
+        "makazze": {
+          "best": 13,
+          "worst": 15,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "13": 6,
+            "14": 114,
+            "15": 273
+          }
+        },
+        "spinx": {
+          "best": 16,
+          "worst": 16,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "16": 393
+          }
+        },
+        "wicadia": {
+          "best": 17,
+          "worst": 17,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "17": 393
+          }
+        },
+        "xertion": {
+          "best": 18,
+          "worst": 18,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "18": 393
+          }
+        },
+        "yekindar": {
+          "best": 19,
+          "worst": 19,
+          "top10": 0,
+          "top20": 393,
+          "ranks": {
+            "19": 393
+          }
+        },
+        "xfl0ud": {
+          "best": 20,
+          "worst": 21,
+          "top10": 0,
+          "top20": 382,
+          "ranks": {
+            "20": 382,
+            "21": 11
+          }
+        },
+        "dem0n": {
+          "best": 20,
+          "worst": 21,
+          "top10": 0,
+          "top20": 11,
+          "ranks": {
+            "20": 11,
+            "21": 382
+          }
+        },
+        "try": {
+          "best": 22,
+          "worst": 24,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "22": 231,
+            "23": 72,
+            "24": 90
+          }
+        },
+        "tn1r": {
+          "best": 22,
+          "worst": 23,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "22": 162,
+            "23": 231
+          }
+        },
+        "torzsi": {
+          "best": 23,
+          "worst": 25,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "23": 90,
+            "24": 287,
+            "25": 16
+          }
+        },
+        "magnojez": {
+          "best": 24,
+          "worst": 25,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "24": 16,
+            "25": 377
+          }
+        }
+      }
+    },
+    "2": {
+      "max_shift": 2,
+      "runs": 8135,
+      "same_order_top20": 1276,
+      "additions": {
+        "dem0n": 1406
+      },
+      "occupants": {
+        "1": {
+          "zywoo": 8135
+        },
+        "4": {
+          "kscerato": 8135
+        },
+        "10": {
+          "kyousuke": 603,
+          "niko": 7532
+        },
+        "19": {
+          "yekindar": 8135
+        },
+        "20": {
+          "dem0n": 1406,
+          "xfl0ud": 6729
+        },
+        "21": {
+          "dem0n": 6729,
+          "xfl0ud": 1406
+        }
+      },
+      "players": {
+        "zywoo": {
+          "best": 1,
+          "worst": 1,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "1": 8135
+          }
+        },
+        "donk": {
+          "best": 2,
+          "worst": 2,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "2": 8135
+          }
+        },
+        "m0nesy": {
+          "best": 3,
+          "worst": 3,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "3": 8135
+          }
+        },
+        "kscerato": {
+          "best": 4,
+          "worst": 4,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "4": 8135
+          }
+        },
+        "molodoy": {
+          "best": 5,
+          "worst": 5,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "5": 8135
+          }
+        },
+        "flamez": {
+          "best": 6,
+          "worst": 6,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "6": 8135
+          }
+        },
+        "ropz": {
+          "best": 7,
+          "worst": 7,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "7": 8135
+          }
+        },
+        "w0nderful": {
+          "best": 8,
+          "worst": 8,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "8": 8135
+          }
+        },
+        "sh1ro": {
+          "best": 9,
+          "worst": 9,
+          "top10": 8135,
+          "top20": 8135,
+          "ranks": {
+            "9": 8135
+          }
+        },
+        "niko": {
+          "best": 10,
+          "worst": 11,
+          "top10": 7532,
+          "top20": 8135,
+          "ranks": {
+            "10": 7532,
+            "11": 603
+          }
+        },
+        "kyousuke": {
+          "best": 10,
+          "worst": 11,
+          "top10": 603,
+          "top20": 8135,
+          "ranks": {
+            "10": 603,
+            "11": 7532
+          }
+        },
+        "heavygod": {
+          "best": 12,
+          "worst": 15,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "12": 6588,
+            "13": 1321,
+            "14": 215,
+            "15": 11
+          }
+        },
+        "b1t": {
+          "best": 12,
+          "worst": 15,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "12": 235,
+            "13": 3999,
+            "14": 3674,
+            "15": 227
+          }
+        },
+        "latto": {
+          "best": 12,
+          "worst": 17,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "12": 1220,
+            "13": 1930,
+            "14": 1924,
+            "15": 2273,
+            "16": 763,
+            "17": 25
+          }
+        },
+        "makazze": {
+          "best": 12,
+          "worst": 15,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "12": 92,
+            "13": 885,
+            "14": 2322,
+            "15": 4836
+          }
+        },
+        "spinx": {
+          "best": 15,
+          "worst": 16,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "15": 788,
+            "16": 7347
+          }
+        },
+        "wicadia": {
+          "best": 16,
+          "worst": 17,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "16": 25,
+            "17": 8110
+          }
+        },
+        "xertion": {
+          "best": 18,
+          "worst": 18,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "18": 8135
+          }
+        },
+        "yekindar": {
+          "best": 19,
+          "worst": 19,
+          "top10": 0,
+          "top20": 8135,
+          "ranks": {
+            "19": 8135
+          }
+        },
+        "xfl0ud": {
+          "best": 20,
+          "worst": 21,
+          "top10": 0,
+          "top20": 6729,
+          "ranks": {
+            "20": 6729,
+            "21": 1406
+          }
+        },
+        "dem0n": {
+          "best": 20,
+          "worst": 21,
+          "top10": 0,
+          "top20": 1406,
+          "ranks": {
+            "20": 1406,
+            "21": 6729
+          }
+        },
+        "try": {
+          "best": 22,
+          "worst": 24,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "22": 4347,
+            "23": 1134,
+            "24": 2654
+          }
+        },
+        "tn1r": {
+          "best": 22,
+          "worst": 25,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "22": 3684,
+            "23": 3531,
+            "24": 891,
+            "25": 29
+          }
+        },
+        "torzsi": {
+          "best": 22,
+          "worst": 25,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "22": 104,
+            "23": 2647,
+            "24": 3759,
+            "25": 1625
+          }
+        },
+        "magnojez": {
+          "best": 23,
+          "worst": 27,
+          "top10": 0,
+          "top20": 0,
+          "ranks": {
+            "23": 823,
+            "24": 831,
+            "25": 5840,
+            "26": 629,
+            "27": 12
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,13 +6,14 @@ from io import StringIO
 def comparison_csv(result):
     stream = StringIO(newline="")
     writer = csv.writer(stream, lineterminator="\n")
+    h_column = ["年度校正分差"] if "h_candidates" in result else []
     writer.writerow(["选手", "4.4.3 同日排名", "4.5 排名", "排名升降", "4.4.3 同日分数",
-                     "4.5 分数", "分差", "荣誉分差", "赛事表现分差", "关键阶段分差", "峰值分差", "覆盖分差"])
+                     "4.5 分数", "分差", "荣誉分差", "赛事表现分差", "关键阶段分差", "峰值分差", "覆盖分差", *h_column])
     for p in result["players"]:
         if not p["eligible"]:
             continue
         before = p["reference_score"]
-        parts = [p["contributions"][key]-p["reference_contributions"][key] for key in "AEKPN"]
+        parts = [p["contributions"][key]-p["reference_contributions"][key] for key in ("AEKPNH" if h_column else "AEKPN")]
         writer.writerow([p["name"], p["snapshot_rank"], p["rank"], p["snapshot_rank"]-p["rank"],
                          *[format(v, ".5f") for v in (before, p["score"], p["score"]-before, *parts)]])
     return stream.getvalue()

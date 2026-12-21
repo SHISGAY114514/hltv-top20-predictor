@@ -1,0 +1,65 @@
+{
+  "year": 2026,
+  "source": "https://www.hltv.org/news/46291/top-20-players-of-2026-introduction",
+  "title": "Top 20 players of 2026: Introduction",
+  "author": "Striker",
+  "published_utc": "2026-12-20T17:38:00Z",
+  "retrieved_on": "2026-12-21",
+  "committee": ["Striker", "NER0"],
+  "within_tier": {
+    "Major": [
+      "IEM Cologne Major 2026", "PGL Major Singapore 2026"
+    ],
+    "Super-elite": [
+      "IEM Kraków 2026"
+    ],
+    "Elite": [
+      "Esports World Cup 2026", "BLAST Open Porto 2026", "ESL Pro League Season 24",
+      "BLAST Open Rotterdam 2026", "PGL Cluj-Napoca 2026", "BLAST Rivals 2026 Season 2"
+    ],
+    "Big": [
+      "PGL Masters Bucharest 2026", "IEM Rio 2026", "IEM Beijing 2026",
+      "BLAST Rivals 2026 Season 1", "BLAST Bounty 2026 Season 1 Finals", "PGL Astana 2026",
+      "IEM Atlanta 2026", "StarLadder StarSeries Fall 2026",
+      "Thunderpick World Championship 2026", "ESL Pro League Season 23 Finals"
+    ],
+    "Medium": [
+      "FISSURE Playground 3", "CS Asia Championships 2026", "BLAST Bounty 2026 Season 2 Finals",
+      "PGL Bucharest 2026", "XSE Pro League Guangzhou 2026"
+    ]
+  },
+  "non_award": ["Major Stages 1 & 2", "Krakow Stage 1", "Esports World Cup open qualifier", "online phases of BLAST Bounty and ESL Pro League S23"],
+  "event_ids": {
+    "IEM Cologne Major 2026": 8301,
+    "PGL Major Singapore 2026": 8302,
+    "IEM Kraków 2026": 8240,
+    "Esports World Cup 2026": 8261,
+    "BLAST Open Porto 2026": 8249,
+    "ESL Pro League Season 24": 8244,
+    "BLAST Open Rotterdam 2026": 8248,
+    "PGL Cluj-Napoca 2026": 8047,
+    "BLAST Rivals 2026 Season 2": 8251,
+    "PGL Masters Bucharest 2026": 8050,
+    "IEM Rio 2026": 8242,
+    "IEM Beijing 2026": 8245,
+    "BLAST Rivals 2026 Season 1": 8250,
+    "BLAST Bounty 2026 Season 1 Finals": 8246,
+    "PGL Astana 2026": 8049,
+    "IEM Atlanta 2026": 8243,
+    "StarLadder StarSeries Fall 2026": 8057,
+    "Thunderpick World Championship 2026": 8932,
+    "ESL Pro League Season 23 Finals": 8413,
+    "FISSURE Playground 3": 8266,
+    "CS Asia Championships 2026": 8263,
+    "BLAST Bounty 2026 Season 2 Finals": 8247,
+    "PGL Bucharest 2026": 8048,
+    "XSE Pro League Guangzhou 2026": 8914
+  },
+  "scope_note": "HLTV 给出赛事级别与档内先后，未公开定量间隔或统一计分公式。仅统计这 24 站是 HTPM 对主赛事样本的操作定义，未假定评委忽略所有其他比赛。",
+  "other_sources": {
+    "criteria": "https://www.hltv.org/players/top20",
+    "separate_panel": "https://www.hltv.org/news/46258/hltv-awards-2026-panel-who-votes-and-how-it-works",
+    "latest_evp": "https://www.hltv.org/news/46252/the-evps-and-all-stars-of-pgl-major-singapore-2026",
+    "eight_team_playoffs": "https://www.hltv.org/news/45998/the-evps-and-all-stars-of-blast-rivals-2026-season-2"
+  }
+}

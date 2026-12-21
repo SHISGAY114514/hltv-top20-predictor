@@ -1,0 +1,50 @@
+{
+  "version": "HTPM-4.6",
+  "released_on": "2026-12-21",
+  "event_cutoff": "2026-12-13",
+  "award_cutoff": "2026-12-17",
+  "comparison_snapshot": "08b48174be1a9859",
+  "comparison_fingerprint": "cba031a46ba97b74154cf390e0f54cf8ace92dc8c6ae87c6570fd1b74ea96c4e",
+  "replay_fingerprints": {
+    "data/2025/hltv_4_6.json": "69f94b0a071d47561d032dc8f52d9782be33704067514bb412881456e16a2401",
+    "data/reference/award_order_2025.json": "e9cdb5581fe9fd3ff472391430f9488ac658f41b103df6519f628f0a4c45d0d6"
+  },
+  "input_fingerprints": {
+    "data/reference/award_grades_2026.json": "c44b71118de2437e63704426fbbc941acbf68528a34f5402e6950853fbb7b845",
+    "data/2026/hltv_4_6.json": "e506992b3a761e2da5fa3901ca5010a1e2164a58a9408fe8e381956f76df7600",
+    "data/reference/official_tiers_2026.json": "20ec62aa893f31d27ca0fd1d273426d33185bfef400c4962a4027d6030b95f98",
+    "config/model.json": "fd708fb00e1968eb05ee7a5a3c0aac0f70ea6bf80ffd26672748ee0c2874b85d",
+    "config/season_model.json": "95ceadba9735d68dd588c47d6c397fe65d1b81d27ff5c5d54deb574459091e1c",
+    "config/season_4_3.json": "5bfdf66d6ba91d0d87e9f7fd5d84702f23a92f66153e0862a217abe4cee814c6",
+    "config/season_4_5.json": "8a8c23e19b0326483cb1152bcbb8fc98b82475ff0e076b581f66ae3f931a00b9"
+  },
+  "weights": {"A": 31, "E": 23, "O": 13, "K": 14, "P": 11, "T": 0, "C": 4, "N": 4},
+  "tier_shares": {"Major": 0.30, "Super-elite": 0.15, "Elite": 0.27, "Big": 0.23, "Medium": 0.05},
+  "resume_shrink": 1.00,
+  "award_linear_share": 0.50,
+  "linear_limit_in_scales": 4,
+  "order_step": 0.01,
+  "whole_rating_share": 0.3333333333333333,
+  "top5_residual": 0.55,
+  "tier_playoff_share": 0.5,
+  "pressure_residuals": {"eliteplayoff": [0.35,15], "final": [0.15,12], "top10playoff": [0.15,18]},
+  "quality_mix": {"event": 0.45, "playoff": 0.35, "win": 0.20},
+  "win_prior_rounds": 110,
+  "honor_quality_span": 0.15,
+  "mvp_dominance_cap": 0.40,
+  "soft_peak_start": 85,
+  "weak_mvp_gap_retained": 0.50,
+  "close_gap_credit": 0.65,
+  "similar_credit_floor": 0.95,
+  "contender_gap_credit": 0.325,
+  "event_credit_share": 0.25,
+  "coverage_targets": {"year": [0.25,145], "elite": [0.35,55], "top10": [0.25,75], "eliteplayoff": [0.15,20]},
+  "rating_center": 1.05,
+  "rating_slope": 0.008,
+  "minimum_discovery_events": 2,
+  "minimum_discovery_maps": 20,
+  "previous_ids": {
+    "jeorge": "jeorgesnorts", "piriajr": "piriaz1n", "snow": "snowzin", "dav1deus": "dav1d",
+    "chayjesus": "chay", "th0r": "th0rsteinnf", "slaxejezzz": "slax", "guty": "fraguty", "ivz": "ivanzinho"
+  }
+}

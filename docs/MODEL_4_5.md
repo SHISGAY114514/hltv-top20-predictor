@@ -1,14 +1,20 @@
 # HTPM 4.5 · 2026 年度选手预测
 
-**发布于 2026-12-15，数据截至 2026-12-13。** 模型保留新加坡 Major 已结束、[molodoy 已获 MVP](https://www.hltv.org/news/46244/molodoy-claims-pgl-major-singapore-mvp-medal)、EVP 待公布的观察时点。24 站有 303 人出场，185 人达到资格门槛。
+> 当前默认版本为 [4.6](MODEL_4_6.md)。复算本页时请在各条 htpm 命令中显式加上 `--model 4.5`，例如 `python -B -m htpm validate --model 4.5`。
 
-[全榜与前 30 名理由](../output/forecast_4_5/provisional/ff1f11db27284ec5/ranking.md) · [逐站系数](../output/forecast_4_5/provisional/ff1f11db27284ec5/events.md) · [同日对照表](../output/forecast_4_5/provisional/ff1f11db27284ec5/comparison.csv) · [分项和来源](../output/forecast_4_5/provisional/ff1f11db27284ec5/scores.json)
+**2026 年 12 月 17 日更新。** 24 站计入 303 名出场选手，186 人入榜。新加坡 Major 个人奖项全部录入，模型权重保持不变。
 
-## 数据与时间点
+[全榜与前 30 名理由](../output/forecast_4_5/formal/08b48174be1a9859/ranking.md) · [逐站系数](../output/forecast_4_5/formal/08b48174be1a9859/events.md) · [同日对照表](../output/forecast_4_5/formal/08b48174be1a9859/comparison.csv) · [分项和来源](../output/forecast_4_5/formal/08b48174be1a9859/scores.json)
 
-前 23 站使用 [4.4.3 的冻结输入](MODEL_4_4_3.md)。第 24 站使用[独立赛后数据包](../data/2026/singapore_20261213)，含 41 个系列赛、102 张地图、80 名选手。HLTV 提供赛程和奖项来源，比赛记录的 stats_source 指向逐场统计。新加坡使用逐图技术统计和系列赛 Rating，新闻中的整站 Rating 不代替全场次的选手统计。MVP 正常计分，奖项待齐期间不启用本站的 MVP 统治力加成。没有用参考图片中的任何选手分数、名次或 EVP 标记。
+## 新加坡 Major 与年度校正
 
-正式 MVP 或 EVP 得主有实际出场即可入榜。其他选手至少参加两站、合计 20 图。原版 H 是 11 月 17 日已算出的逐人校正，原无校正的选手取零，两组保持相同。没有把 11 月的汇总统计标作 12 月数据。社区阶段表 R 和直接团队名次均为零。原版指同一份赛后输入按 4.4.3 计分规则重算，原 11 月 17 日快照继续单独保留。
+[HLTV 正赛 8302](https://www.hltv.org/stats/players?event=8302&minMapCount=1) 含第三阶段和淘汰赛，共 41 个系列赛、102 图、80 人。两份赛果 CSV 与 12 月 13 日逐字节相同。第一和第二阶段为独立赛事，排除在主赛正赛图数、逐站分、主赛事覆盖及 Major 分档之外。全年不限赛事 Rating 与各档对手累计统计采用 HLTV 全年筛选。
+
+[molodoy 获 MVP](https://www.hltv.org/news/46244/molodoy-claims-pgl-major-singapore-mvp-medal)。[12 月 17 日公告](https://www.hltv.org/news/46252/the-evps-and-all-stars-of-pgl-major-singapore-2026)的 EVP 顺位依次为 KSCERATO、w0nderful、HeavyGod、ZywOo、b1t、makazze、xfl0ud、donk、Krimbo。官方明确表示 MVP 归属，按既有规则记录 clear，第一顺位不另加争奖分。荣誉提名不额外记为 VP。正式 MVP 或 EVP 得主有实际出场即可入榜，其他人至少两站且合计 20 图。
+
+[当日统计](../data/2026/singapore_20261217/aggregate.json)涵盖 56 名年度获奖者与 3 名观察对象。Vexite 未出场，58 人与逐站选手池重合。沿用年度参考模型的赛事分档，加入新加坡后 Major 目标为 2 站、24 图，移除团队分。将两套成绩都满足门槛的 46 人作为共同样本，以中位数和四分位距线性对齐。年度参考分对齐后减去七项逐站分，取差值的 20%，截在 ±2.5 以内。年度参考未达完整样本标准者乘以主赛图数/50、精英图数/20、对前十图数/10 和 1 中的最小值。未覆盖选手 H 取零。社区阶段校正 R 取零。
+
+本次对照表使用同日的 4.4.3 与 4.5 计分规则，各自在相同年度数据上计算 H。较 12 月 13 日赛后的变化见下文，勿将两组对照混用。
 
 ## 五档与赛事权重
 
@@ -50,9 +56,9 @@ A 项的 MVP、EVP、VP 与无奖表现使用一致的赛事尺度。保留 EVP 
 
 ## 对排名的影响
 
-同日对照中，前十顺序及 Top 20 成员均不变。第 12 至 19 名有七人换位。NiKo 从第 13 升到第 12，xertioN 从第 16 升到第 14，YEKINDAR 从第 19 升到第 18。Wicadia、latto、makazze、HeavyGod 各退一位。torzsi 仍排第 20，领先 tN1R 的分差从 0.483 扩大至 2.471。全榜共 143 人名次有变化。
+与 [12 月 13 日赛后版](../output/forecast_4_5/provisional/ff1f11db27284ec5/ranking.md)相比，前十未动，前二十成员不变。Wicadia 升至第 12，NiKo 第 13，b1t、HeavyGod、makazze 分列第 14 至 16，三人只差 0.245 分。xertioN 领先 latto 0.022 分，YEKINDAR 第 19。第 20 名 torzsi 领先第 21 名 xfl0ud 1.883 分。Krimbo 凭本届 EVP 首次达到入榜要求，列第 34。
 
-固定其他参数，只改变档内参考权重的占比。五次重算中 Top 20 成员及前 15 名顺序一致。第 20 与 21 名的分差依次为 2.357、2.414、2.471、2.528、2.585 分，对应 0%、25%、50%、75%、100%。50% 使两种信息均有影响，属于建模选择，未用年度名次拟合。
+同日按 4.4.3 规则对照，xfl0ud 第 20，torzsi 第 21。两种计分规则在入围线产生分歧，年度排名仍有不确定性。
 
 ## 2025 赛季回放与参数取舍
 
@@ -67,17 +73,12 @@ A 项的 MVP、EVP、VP 与无奖表现使用一致的赛事尺度。保留 EVP 
 |新份额、收缩 75%|19|7|3.50|19|8|2.65|392/435|
 |新份额、收缩 100%|19|8|3.30|19|9|2.55|393/435|
 
-平均误差按官方前 20 名选手实际名次与预测名次的绝对差取均值。完全消去履历档位倍率在固定 H 时误差最低。考虑到 2026 赛后的 H 仍来自 11 月，选择对 H 依赖较低、无校正时平均误差并列最低且入围命中 19 人的 25% 方案，保留部分档位差异。回放不能证明 2026 准确率提高。[回放明细](../output/forecast_4_5/replay_2025.json) · [复算代码](../htpm/replay_4_5.py)
+平均误差按官方前 20 名选手实际名次与预测名次的绝对差取均值。完全消去履历档位倍率在固定 H 时误差最低。12 月 13 日版本选择参数时，考虑到当时的 H 仍来自 11 月，选择对 H 依赖较低、无校正时平均误差并列最低且入围命中 19 人的 25% 方案，保留部分档位差异。回放不能证明 2026 准确率提高。[回放明细](../output/forecast_4_5/replay_2025.json) · [复算代码](../htpm/replay_4_5.py)
 
 ## 复算与更新
 
-在仓库根目录运行 `python -B -m htpm validate` 校验发布快照 `ff1f11db27284ec5`。运行 `python -B -m htpm build` 重建快照，`python -B -m htpm replay` 重算 2025 参数对照。完整回归测试使用 `python -B -m unittest discover -s tests`。验证环境为 Windows CPython 3.9.13，PYTHONHASHSEED 为 0。
+在仓库根目录运行 `python -B -m htpm validate` 校验发布快照 `08b48174be1a9859`。运行 `python -B -m htpm build` 重建快照，`python -B -m htpm replay` 重算 2025 参数对照。完整回归测试使用 `python -B -m unittest discover -s tests`。验证环境为 Windows CPython 3.9.13，PYTHONHASHSEED 为 0。
 
-后续发布新加坡 EVP 时，复制 `data/2026/singapore_20261213` 到独立目录，只编辑副本 event.json。更新 as_of、awards_status（complete）、awards.published_on、awards.source 和按官方顺位排列的 awards.evps。无明确顺序时使用 awards.unranked_evps。来源填写新的 HLTV 公告地址。保留 MVP 及两份 CSV 原始字节。程序检查来源域名、日期、身份、重复和出场范围，奖项顺序需按原文核实。
+默认输入为 [12 月 17 日正式数据包](../data/2026/singapore_20261217)，包含 event.json、matches.csv、maps.csv 和 aggregate.json。完整性校验绑定四份文件的 SHA-256。保留 12 月 13 日的三文件版本与旧配置，运行 `python -B -m htpm validate --input data/2026/singapore_20261213` 可验证旧快照。复建旧版不改变最新榜单入口。
 
-```powershell
-python -B -m htpm build --input ./singapore-updated
-python -B -m htpm validate --input ./singapore-updated
-```
-
-补录输出位于 `output/forecast_4_5/imports/`，不会改变 12 月 13 日默认榜单或 4.4.3 冻结快照。
+其他目录用 `--input DIR` 导入，结果进入独立的 imports 目录。未提供年度文件的独立奖项试算沿用 11 月 17 日校正。如提供年度文件，截止日期、全部获奖者与观察名单、主赛地图数量和 EVP 顺位必须与对应赛果一致。

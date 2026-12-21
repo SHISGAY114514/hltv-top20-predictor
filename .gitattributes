@@ -3,6 +3,7 @@
 data/** -text
 # Preserve the published CSV/JSON CRLF byte hashes and check only actual spaces.
 data/2026/singapore_20261213/* whitespace=cr-at-eol
+data/2026/singapore_20261217/* whitespace=cr-at-eol
 config/** -text
 *.png binary
 *.gz binary

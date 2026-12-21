@@ -4,25 +4,37 @@ import sys
 from .pipeline import build, load, prepare
 from .aggregate import score, validate
 from .frozen_4_4 import BASELINE
-from .forecast_4_5 import VERSION
+from .forecast_4_6 import VERSION
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=f"HTPM {VERSION} · 双 Major 年度预测")
     parser.add_argument("command", choices=("build", "validate", "refresh", "replay"))
-    parser.add_argument("--model", choices=(VERSION, *BASELINE, "4.3", "4.2", "4.1.1"),
+    parser.add_argument("--model", choices=(VERSION, "4.5", *BASELINE, "4.3", "4.2", "4.1.1"),
                         default=VERSION, help=f"默认 {VERSION}")
-    parser.add_argument("--input", help="双 Major 赛后数据包目录")
+    parser.add_argument("--input", help="可导入赛后数据包的旧版本使用，例如 --model 4.5 --input DIR")
     args = parser.parse_args(argv)
     if args.model in BASELINE and (args.input or args.command not in ("build", "validate")):
         parser.error(f"{args.model} uses the frozen 2026-11-17 snapshot for build and validate")
     try:
         if args.model == VERSION:
+            if args.input or args.command=="refresh":
+                parser.error("4.6 使用固定统计表。单独导入赛后包请用 --model 4.5 build --input DIR")
+            if args.command=="replay":
+                from .replay_4_6 import replay
+                print(replay())
+                return 0
+            from .forecast_4_6 import calculate
+            from .report_4_6 import publish
+            result = calculate()
+            path = publish(result, verify=args.command=="validate")
+            print(result["version"], result["cutoff"], result["audit"]["eligible"], "players", path)
+        elif args.model == "4.5":
             if args.command == "replay" and not args.input:
                 from .replay_4_5 import replay
                 print(replay())
                 return 0
             if args.command not in ("build", "validate"):
-                parser.error(f"{VERSION} supports build, validate and replay. For updated awards use build --input DIR")
+                parser.error("4.5 supports build, validate and replay. For updated awards use build --input DIR")
             from .forecast_4_5 import calculate, RELEASE_SNAPSHOT
             from .forecast_4_2 import publish, STATES
             result = calculate(args.input)
